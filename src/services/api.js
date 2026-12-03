@@ -159,7 +159,7 @@ export function normalizeSeller(raw) {
  * Fetches approved listings (from Google Sheets CSV if configured, else built-in dataset)
  */
 export async function fetchApprovedListings({ forceRefresh = false } = {}) {
-  const sheetsUrl = import.meta.env.VITE_GOOGLE_SHEETS_LISTINGS_CSV_URL;
+  const sheetsUrl = import.meta.env?.VITE_GOOGLE_SHEETS_LISTINGS_CSV_URL;
 
   if (!sheetsUrl) {
     return MOCK_LISTINGS.map(normalizeListing).filter(
@@ -209,7 +209,7 @@ export async function fetchApprovedListings({ forceRefresh = false } = {}) {
 }
 
 export async function fetchVerifiedSellers({ forceRefresh = false } = {}) {
-  const sellersUrl = import.meta.env.VITE_GOOGLE_SHEETS_SELLERS_CSV_URL;
+  const sellersUrl = import.meta.env?.VITE_GOOGLE_SHEETS_SELLERS_CSV_URL;
   if (!sellersUrl) {
     return MOCK_SELLERS.map(normalizeSeller);
   }
@@ -263,7 +263,7 @@ export async function submitEquipmentListing(payload) {
     return { ok: true, mode: 'honeypot_blocked' };
   }
 
-  const scriptUrl = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_SUBMISSION_URL;
+  const scriptUrl = import.meta.env?.VITE_GOOGLE_APPS_SCRIPT_SUBMISSION_URL;
   if (!scriptUrl) {
     return { ok: true, mode: 'local_preview' };
   }
