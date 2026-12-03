@@ -15,9 +15,13 @@ import { useMarketplace } from '../context/MarketplaceContext';
 import { buildListingWhatsAppUrl, formatListingPrice } from '../utils/whatsapp';
 
 export default function EquipmentCard({ listing }) {
-  const { language, t } = useMarketplace();
-  const whatsappUrl = buildListingWhatsAppUrl(listing, language);
-  const priceDisplay = formatListingPrice(listing, language);
+  const { language, displayCurrency, t } = useMarketplace();
+  const whatsappUrl = buildListingWhatsAppUrl(listing, language, displayCurrency);
+  const priceDisplay = formatListingPrice(listing, language, displayCurrency);
+  const originalPriceDisplay =
+    displayCurrency && listing.currency && displayCurrency !== listing.currency
+      ? formatListingPrice(listing, language, listing.currency)
+      : null;
 
   const typeBadge = () => {
     if (listing.listing_type === 'SALE') {
@@ -143,12 +147,19 @@ export default function EquipmentCard({ listing }) {
 
         {/* Price + Direct Contact Actions */}
         <div className="pt-3 border-t border-slate-100 space-y-3">
-          <div className="flex items-baseline justify-between gap-2">
-            <div className="text-lg font-extrabold text-slate-950">
-              {priceDisplay}
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <div className="text-lg font-extrabold text-slate-950 leading-tight">
+                {priceDisplay}
+              </div>
+              {originalPriceDisplay && (
+                <div className="text-[11px] font-medium text-slate-400 mt-0.5">
+                  ({originalPriceDisplay})
+                </div>
+              )}
             </div>
             {listing.negotiable && (
-              <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+              <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0">
                 {t.negotiable}
               </span>
             )}

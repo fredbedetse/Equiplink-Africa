@@ -13,7 +13,11 @@ import { useMarketplace } from '../context/MarketplaceContext';
 import { EQUIPMENT_CATEGORIES } from '../data/categories';
 import { COUNTRIES } from '../data/countries';
 import { submitEquipmentListing } from '../services/api';
-import { buildAdminWhatsAppUrl } from '../utils/whatsapp';
+import {
+  buildAdminWhatsAppUrl,
+  convertAmount,
+  formatCurrencyAmount,
+} from '../utils/whatsapp';
 
 const REAL_COUNTRIES = COUNTRIES.filter((c) => c.code !== 'ALL');
 
@@ -410,27 +414,65 @@ export default function SellEquipmentPage() {
                   required
                   value={form.price_amount}
                   onChange={(e) => handleChange('price_amount', e.target.value)}
-                  placeholder="e.g., 220 or 500000"
+                  placeholder="e.g., 220 or 1200000"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold"
                 />
+                {Number(form.price_amount) > 0 && (
+                  <p className="text-[11px] font-semibold text-amber-700 mt-1">
+                    {form.currency === 'USD'
+                      ? `≈ ${formatCurrencyAmount(
+                          convertAmount(form.price_amount, 'USD', 'BIF'),
+                          'BIF'
+                        )}`
+                      : `≈ ${formatCurrencyAmount(
+                          convertAmount(form.price_amount, form.currency, 'USD'),
+                          'USD'
+                        )}`}
+                  </p>
+                )}
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
-                  {language === 'fr' ? 'Devise' : 'Currency'}
+                  {language === 'fr' ? 'Devise (BIF / USD)' : 'Currency (BIF / USD)'}
                 </label>
-                <select
-                  value={form.currency}
-                  onChange={(e) => handleChange('currency', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold"
-                >
-                  <option value="USD">USD ($)</option>
-                  <option value="BIF">BIF (Burundian Franc)</option>
-                  <option value="RWF">RWF (Rwandan Franc)</option>
-                  <option value="UGX">UGX (Ugandan Shilling)</option>
-                  <option value="KES">KES (Kenyan Shilling)</option>
-                  <option value="TZS">TZS (Tanzanian Shilling)</option>
-                </select>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => handleChange('currency', 'BIF')}
+                    className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                      form.currency === 'BIF'
+                        ? 'bg-slate-950 text-amber-400 border-slate-950'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    BIF
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleChange('currency', 'USD')}
+                    className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                      form.currency === 'USD'
+                        ? 'bg-slate-950 text-amber-400 border-slate-950'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    USD $
+                  </button>
+                  <select
+                    aria-label="Currency"
+                    value={form.currency}
+                    onChange={(e) => handleChange('currency', e.target.value)}
+                    className="flex-1 px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"
+                  >
+                    <option value="BIF">BIF</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="RWF">RWF</option>
+                    <option value="UGX">UGX</option>
+                    <option value="KES">KES</option>
+                    <option value="TZS">TZS</option>
+                  </select>
+                </div>
               </div>
 
               <div>

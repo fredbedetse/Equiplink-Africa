@@ -32,7 +32,14 @@ import EquipmentCard from '../components/EquipmentCard';
 
 export default function EquipmentDetailPage() {
   const { id } = useParams();
-  const { listings, sellers, language, t } = useMarketplace();
+  const {
+    listings,
+    sellers,
+    language,
+    displayCurrency,
+    setDisplayCurrency,
+    t,
+  } = useMarketplace();
 
   const listing = listings.find((item) => item.id === id);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -67,8 +74,12 @@ export default function EquipmentDetailPage() {
       : [listing.main_image_url];
 
   const safeIdx = activeImageIdx < gallery.length ? activeImageIdx : 0;
-  const whatsappUrl = buildListingWhatsAppUrl(listing, language);
-  const priceDisplay = formatListingPrice(listing, language);
+  const whatsappUrl = buildListingWhatsAppUrl(listing, language, displayCurrency);
+  const priceDisplay = formatListingPrice(listing, language, displayCurrency);
+  const originalPriceDisplay =
+    displayCurrency && listing.currency && displayCurrency !== listing.currency
+      ? formatListingPrice(listing, language, listing.currency)
+      : null;
 
   const sellerProfile = sellers.find((s) => s.seller_id === listing.seller_id);
 
@@ -428,9 +439,9 @@ export default function EquipmentDetailPage() {
                 </div>
               </div>
 
-              {/* Price Box */}
-              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-baseline justify-between gap-2">
-                <div>
+              {/* Price Box with Instant BIF / USD Switcher */}
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+                <div className="flex items-center justify-between gap-2">
                   <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
                     {listing.listing_type === 'SALE'
                       ? language === 'fr'
@@ -440,16 +451,53 @@ export default function EquipmentDetailPage() {
                       ? 'Tarif de Location'
                       : 'Rental Rate'}
                   </div>
-                  <div className="text-2xl sm:text-3xl font-black text-slate-950 mt-0.5">
-                    {priceDisplay}
+
+                  {/* Quick BIF / USD Toggle */}
+                  <div className="inline-flex items-center bg-slate-200/90 p-0.5 rounded-lg text-[11px] font-extrabold">
+                    <button
+                      type="button"
+                      onClick={() => setDisplayCurrency('BIF')}
+                      className={`px-2 py-0.5 rounded-md transition cursor-pointer ${
+                        displayCurrency === 'BIF'
+                          ? 'bg-slate-900 text-amber-400'
+                          : 'text-slate-600 hover:text-slate-950'
+                      }`}
+                    >
+                      BIF
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDisplayCurrency('USD')}
+                      className={`px-2 py-0.5 rounded-md transition cursor-pointer ${
+                        displayCurrency === 'USD'
+                          ? 'bg-slate-900 text-amber-400'
+                          : 'text-slate-600 hover:text-slate-950'
+                      }`}
+                    >
+                      USD $
+                    </button>
                   </div>
                 </div>
 
-                {listing.negotiable && (
-                  <span className="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">
-                    {t.negotiable}
-                  </span>
-                )}
+                <div className="flex items-baseline justify-between gap-2">
+                  <div>
+                    <div className="text-2xl sm:text-3xl font-black text-slate-950">
+                      {priceDisplay}
+                    </div>
+                    {originalPriceDisplay && (
+                      <div className="text-xs font-semibold text-slate-500 mt-0.5">
+                        {language === 'fr' ? 'Tarif publié :' : 'Listed at:'}{' '}
+                        {originalPriceDisplay}
+                      </div>
+                    )}
+                  </div>
+
+                  {listing.negotiable && (
+                    <span className="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg shrink-0">
+                      {t.negotiable}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* Primary Conversion Buttons */}
