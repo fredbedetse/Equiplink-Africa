@@ -11,26 +11,33 @@ import {
 } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { SUBSCRIPTION_PLANS } from '../data/countries';
-import { buildAdminWhatsAppUrl } from '../utils/whatsapp';
-
-const LOCAL_FX_HINTS = {
-  BI: { rate: 6000, symbol: 'BIF' },
-  RW: { rate: 1350, symbol: 'RWF' },
-  UG: { rate: 3700, symbol: 'UGX' },
-  KE: { rate: 130, symbol: 'KES' },
-  TZ: { rate: 2600, symbol: 'TZS' },
-};
+import {
+  buildAdminWhatsAppUrl,
+  convertAmount,
+  formatCurrencyAmount,
+  SUPPORTED_CURRENCIES,
+} from '../utils/whatsapp';
 
 export default function PricingPage() {
-  const { countryCode, language } = useMarketplace();
-  const fx = LOCAL_FX_HINTS[countryCode] || LOCAL_FX_HINTS.BI;
+  const { displayCurrency, setDisplayCurrency, language } = useMarketplace();
 
-  const formatLocalApprox = (usd) => {
+  const renderPrimaryPlanPrice = (usd) => {
+    if (!usd) {
+      return displayCurrency === 'USD' ? '$0' : `0 ${displayCurrency}`;
+    }
+    const converted = convertAmount(usd, 'USD', displayCurrency);
+    return formatCurrencyAmount(converted, displayCurrency);
+  };
+
+  const formatSecondaryHint = (usd) => {
     if (!usd) return language === 'fr' ? 'Gratuit à vie' : 'Free forever';
-    const approx = Math.round(usd * fx.rate);
-    return `≈ ${new Intl.NumberFormat('en-US').format(approx)} ${fx.symbol} / ${
-      language === 'fr' ? 'mois' : 'mo'
-    }`;
+    if (displayCurrency === 'USD') {
+      const inBif = convertAmount(usd, 'USD', 'BIF');
+      return `≈ ${new Intl.NumberFormat('en-US').format(inBif)} BIF / ${
+        language === 'fr' ? 'mois' : 'mo'
+      }`;
+    }
+    return `$${usd} USD / ${language === 'fr' ? 'mois' : 'mo'}`;
   };
 
   const getPlanWhatsAppUrl = (plan) => {
@@ -65,6 +72,41 @@ export default function PricingPage() {
             ? 'Commencez gratuitement avec 2 machines, ou passez aux plans Vérifiés pour recevoir plus d’appels et de messages WhatsApp de chantiers sérieux.'
             : 'Start free with up to 2 machines, or upgrade for Verified Dealer badges, priority category ranking, and Featured Homepage placement.'}
         </p>
+
+        {/* Currency Switcher Pill on Pricing Page */}
+        <div className="pt-2 flex items-center justify-center gap-2">
+          <span className="text-xs font-bold text-slate-500">
+            {language === 'fr' ? 'Afficher les tarifs en :' : 'Show prices in:'}
+          </span>
+          <div className="inline-flex items-center bg-slate-200 p-1 rounded-xl gap-1">
+            {['BIF', 'USD'].map((curr) => (
+              <button
+                key={curr}
+                type="button"
+                onClick={() => setDisplayCurrency(curr)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${
+                  displayCurrency === curr
+                    ? 'bg-slate-950 text-amber-400 shadow-xs'
+                    : 'text-slate-700 hover:text-slate-950'
+                }`}
+              >
+                {curr === 'USD' ? 'USD ($)' : 'BIF (FBu)'}
+              </button>
+            ))}
+            <select
+              aria-label="Other EAC Currency"
+              value={displayCurrency}
+              onChange={(e) => setDisplayCurrency(e.target.value)}
+              className="bg-transparent text-xs font-bold text-slate-700 px-2 py-1 focus:outline-none cursor-pointer"
+            >
+              {SUPPORTED_CURRENCIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.code}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
       </div>
 
       {/* 2. 4 SUBSCRIPTION TIER CARDS */}
@@ -109,9 +151,9 @@ export default function PricingPage() {
                 </div>
 
                 <div className="mt-5">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-black">
-                      ${plan.priceUsd}
+                  <div className="flex items-baseline gap-1 flex-wrap">
+                    <span className="text-3xl sm:text-4xl font-black">
+                      {renderPrimaryPlanPrice(plan.priceUsd)}
                     </span>
                     <span
                       className={`text-sm font-semibold ${
@@ -126,7 +168,7 @@ export default function PricingPage() {
                       isPopular ? 'text-amber-300' : 'text-slate-500'
                     }`}
                   >
-                    {formatLocalApprox(plan.priceUsd)}
+                    {formatSecondaryHint(plan.priceUsd)}
                   </div>
                 </div>
 

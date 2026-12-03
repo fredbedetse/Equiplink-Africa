@@ -7,8 +7,10 @@ import {
   Globe,
   ShieldCheck,
   MapPin,
+  Coins,
 } from 'lucide-react';
 import { COUNTRIES } from '../data/countries';
+import { SUPPORTED_CURRENCIES } from '../utils/whatsapp';
 import { useMarketplace } from '../context/MarketplaceContext';
 
 export default function Navbar() {
@@ -16,6 +18,8 @@ export default function Navbar() {
   const {
     countryCode,
     setCountryCode,
+    displayCurrency,
+    setDisplayCurrency,
     language,
     setLanguage,
     t,
@@ -30,64 +34,109 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-slate-950 text-white border-b border-slate-800 shadow-md">
-      {/* Top Regional Trust & Localization Strip */}
+      {/* Top Regional, Currency & Language Strip */}
       <div className="bg-slate-900 border-b border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2 text-slate-300 truncate">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-2 text-xs">
+          <div className="hidden md:flex items-center gap-2 text-slate-300 truncate">
             <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span className="hidden sm:inline">
+            <span>
               {language === 'fr'
-                ? ' Zéro commission acheteur • Contact WhatsApp direct vérifié'
+                ? 'Zéro commission acheteur • Contact WhatsApp direct vérifié'
                 : 'Zero buyer commission • Direct verified WhatsApp contact'}
-            </span>
-            <span className="sm:hidden">
-              {language === 'fr' ? 'Engins BTP Vérifiés' : 'Verified Machinery'}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center justify-between md:justify-end w-full md:w-auto gap-1.5 sm:gap-2.5">
             {/* Country Switcher */}
-            <label className="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-md px-2 py-0.5 cursor-pointer">
-              <MapPin className="w-3 h-3 text-amber-400" />
+            <label className="flex items-center gap-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-md px-2 py-1 cursor-pointer">
+              <MapPin className="w-3 h-3 text-amber-400 shrink-0" />
               <select
                 aria-label="Select country"
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value)}
-                className="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer max-w-28 sm:max-w-none"
               >
                 {COUNTRIES.map((c) => (
-                  <option key={c.code} value={c.code} className="bg-slate-900 text-white">
+                  <option
+                    key={c.code}
+                    value={c.code}
+                    className="bg-slate-900 text-white"
+                  >
                     {c.flag} {language === 'fr' ? c.nameFr : c.name}
                   </option>
                 ))}
               </select>
             </label>
 
-            {/* EN / FR Language Switcher */}
-            <div className="flex items-center bg-slate-800 border border-slate-700 rounded-md p-0.5">
-              <Globe className="w-3 h-3 text-slate-400 ml-1.5 mr-1 hidden sm:inline" />
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition ${
-                  language === 'en'
-                    ? 'bg-amber-500 text-slate-950'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('fr')}
-                className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition ${
-                  language === 'fr'
-                    ? 'bg-amber-500 text-slate-950'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                FR
-              </button>
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {/* Instant BIF / USD Toggle + Full EAC Currency Selector */}
+              <div className="flex items-center bg-slate-800 border border-amber-500/40 rounded-md p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setDisplayCurrency('BIF')}
+                  className={`px-2 py-0.5 rounded text-[11px] font-extrabold transition cursor-pointer ${
+                    displayCurrency === 'BIF'
+                      ? 'bg-amber-500 text-slate-950'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  BIF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDisplayCurrency('USD')}
+                  className={`px-2 py-0.5 rounded text-[11px] font-extrabold transition cursor-pointer ${
+                    displayCurrency === 'USD'
+                      ? 'bg-amber-500 text-slate-950'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  USD $
+                </button>
+                <select
+                  aria-label="More East African currencies"
+                  value={displayCurrency}
+                  onChange={(e) => setDisplayCurrency(e.target.value)}
+                  className="hidden sm:inline-block bg-transparent text-[11px] font-bold text-amber-300 pl-1 pr-0.5 focus:outline-none cursor-pointer"
+                >
+                  {SUPPORTED_CURRENCIES.map((curr) => (
+                    <option
+                      key={curr.code}
+                      value={curr.code}
+                      className="bg-slate-900 text-white"
+                    >
+                      {curr.code}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* EN / FR Language Switcher */}
+              <div className="flex items-center bg-slate-800 border border-slate-700 rounded-md p-0.5">
+                <Globe className="w-3 h-3 text-slate-400 ml-1.5 mr-1 hidden sm:inline" />
+                <button
+                  type="button"
+                  onClick={() => setLanguage('en')}
+                  className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition cursor-pointer ${
+                    language === 'en'
+                      ? 'bg-amber-500 text-slate-950'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLanguage('fr')}
+                  className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition cursor-pointer ${
+                    language === 'fr'
+                      ? 'bg-amber-500 text-slate-950'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  FR
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -150,6 +199,26 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-5 space-y-2">
+          {/* Mobile Currency Selector Row */}
+          <div className="flex items-center justify-between bg-slate-800/80 rounded-xl px-3 py-2.5 mb-2">
+            <span className="flex items-center gap-1.5 text-xs font-bold text-slate-300">
+              <Coins className="w-4 h-4 text-amber-400" />
+              {language === 'fr' ? 'Devise affichée :' : 'Display Currency:'}
+            </span>
+            <select
+              aria-label="Select currency"
+              value={displayCurrency}
+              onChange={(e) => setDisplayCurrency(e.target.value)}
+              className="bg-slate-950 border border-amber-500/50 text-amber-400 text-xs font-extrabold rounded-lg px-2.5 py-1.5"
+            >
+              {SUPPORTED_CURRENCIES.map((curr) => (
+                <option key={curr.code} value={curr.code}>
+                  {curr.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <NavLink
             to="/"
             end

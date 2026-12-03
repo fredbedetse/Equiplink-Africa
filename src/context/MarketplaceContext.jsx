@@ -7,12 +7,22 @@ const MarketplaceContext = createContext(null);
 
 export function MarketplaceProvider({ children }) {
   // Default launch market: Burundi ('BI')
-  const [countryCode, setCountryCode] = useState('BI');
+  const [countryCode, setCountryCodeState] = useState('BI');
+  // Global Display Currency ('BIF' | 'USD' | 'RWF' | 'UGX' | 'KES' | 'TZS')
+  const [displayCurrency, setDisplayCurrency] = useState('BIF');
   // Default language: English ('en') with one-tap toggle to French ('fr')
   const [language, setLanguage] = useState('en');
   const [listings, setListings] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const setCountryCode = (nextCode) => {
+    setCountryCodeState(nextCode);
+    const matched = COUNTRIES.find((c) => c.code === nextCode);
+    if (matched && matched.currency) {
+      setDisplayCurrency(matched.currency);
+    }
+  };
 
   useEffect(() => {
     let mounted = true;
@@ -54,6 +64,8 @@ export function MarketplaceProvider({ children }) {
         countryCode,
         setCountryCode,
         activeCountry,
+        displayCurrency,
+        setDisplayCurrency,
         language,
         setLanguage,
         t,

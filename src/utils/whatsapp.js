@@ -1,11 +1,63 @@
 /**
- * WhatsApp Click-to-Chat & Price Formatting Utilities
- * Every WhatsApp link pre-fills the exact Machine ID & Title so sellers see
- * unmistakably that the customer came from EquipLink Africa.
+ * WhatsApp Click-to-Chat, Multi-Currency FX & Price Formatting Utilities
  */
 
 const DEFAULT_ADMIN_WHATSAPP =
   import.meta.env.VITE_ADMIN_WHATSAPP_NUMBER || '25765631220';
+
+export const FX_RATES_PER_USD = {
+  USD: 1,
+  BIF: 6000,
+  RWF: 1350,
+  UGX: 3700,
+  KES: 130,
+  TZS: 2600,
+};
+
+export const SUPPORTED_CURRENCIES = [
+  { code: 'BIF', label: 'BIF (FBu)', short: 'BIF' },
+  { code: 'USD', label: 'USD ($)', short: 'USD' },
+  { code: 'RWF', label: 'RWF (FRw)', short: 'RWF' },
+  { code: 'UGX', label: 'UGX (USh)', short: 'UGX' },
+  { code: 'KES', label: 'KES (KSh)', short: 'KES' },
+  { code: 'TZS', label: 'TZS (TSh)', short: 'TZS' },
+];
+
+/**
+ * Converts an amount between any two supported currencies using FX_RATES_PER_USD
+ */
+export function convertAmount(amount, fromCurrency = 'USD', toCurrency = 'USD') {
+  const numeric = Number(amount || 0);
+  if (!numeric || numeric <= 0) return 0;
+  if (!toCurrency || fromCurrency === toCurrency) return numeric;
+
+  const fromRate = FX_RATES_PER_USD[fromCurrency] || 1;
+  const toRate = FX_RATES_PER_USD[toCurrency] || 1;
+  const inUsd = numeric / fromRate;
+  const rawConverted = inUsd * toRate;
+
+  if (toCurrency === 'USD') {
+    return rawConverted >= 100
+      ? Math.round(rawConverted)
+      : Math.round(rawConverted);
+  }
+  // Round large local currencies cleanly to nearest 500 (or 10 for KES)
+  if (toCurrency === 'KES') {
+    return Math.round(rawConverted / 10) * 10;
+  }
+  return Math.round(rawConverted / 500) * 500;
+}
+
+/**
+ * Formats any numeric amount in a given currency code
+ */
+export function formatCurrencyAmount(amount, currency = 'USD') {
+  const formatted = new Intl.NumberFormat('en-US').format(Math.round(amount));
+  if (currency === 'USD') {
+    return `$${formatted}`;
+  }
+  return `${formatted} ${currency}`;
+}
 
 /**
  * Strips '+' and spaces so wa.me receives a clean international digits string
@@ -17,9 +69,11 @@ export function sanitizeWhatsAppNumber(rawNumber = '') {
 /**
  * Generates direct Buyer -> Seller WhatsApp inquiry link
  */
-export function buildListingWhatsAppUrl(listing, lang = 'en') {
-  const phone = sanitizeWhatsAppNumber(listing.whatsapp_number || DEFAULT_ADMIN_WHATSAPP);
-  const priceLabel = formatListingPrice(listing, lang);
+export function buildListingWhatsAppUrl(listing, lang = 'en', displayCurrency) {
+  const phone = sanitizeWhatsAppNumber(
+    listing.whatsapp_number || DEFAULT_ADMIN_WHATSAPP
+  );
+  const priceLabel = formatListingPrice(listing, lang, displayCurrency);
 
   const message =
     lang === 'fr'
@@ -38,16 +92,19 @@ export function buildAdminWhatsAppUrl(customMessage) {
 }
 
 /**
- * Formats equipment rental or sale prices cleanly for East African currencies
+ * Formats equipment rental or sale prices cleanly in the user's chosen displayCurrency
  */
-export function formatListingPrice(listing, lang = 'en') {
-  const amount = Number(listing.price_amount || 0);
-  if (!amount || amount <= 0) {
+export function formatListingPrice(listing, lang = 'en', displayCurrency) {
+  const rawAmount = Number(listing.price_amount || 0);
+  if (!rawAmount || rawAmount <= 0) {
     return lang === 'fr' ? 'Prix sur demande' : 'Price on Request';
   }
 
-  const formattedNumber = new Intl.NumberFormat('en-US').format(amount);
-  const currency = listing.currency || 'USD';
+  const sourceCurrency = listing.currency || 'USD';
+  const activeCurrency = displayCurrency || sourceCurrency;
+  const finalAmount = convertAmount(rawAmount, sourceCurrency, activeCurrency);
+
+  const formattedNumber = new Intl.NumberFormat('en-US').format(finalAmount);
 
   const unitMap = {
     en: {
@@ -68,8 +125,8 @@ export function formatListingPrice(listing, lang = 'en') {
 
   const unitLabel = (unitMap[lang] || unitMap.en)[listing.price_unit] || '';
 
-  if (currency === 'USD') {
+  if (activeCurrency === 'USD') {
     return `$${formattedNumber} ${unitLabel}`.trim();
   }
-  return `${formattedNumber} ${currency} ${unitLabel}`.trim();
+  return `${formattedNumber} ${activeCurrency} ${unitLabel}`.trim();
 }
