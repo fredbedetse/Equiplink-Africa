@@ -2,21 +2,24 @@
  * EquipLink Africa — Data Service Layer (`api.js`)
  *
  * HOW THIS WORKS FOR BEGINNERS:
- * 1. Right now, while you build and test, this file serves `MOCK_LISTINGS` and `MOCK_SELLERS`.
+ * 1. Out of the box, while you build and test, this file serves `MOCK_LISTINGS` and `MOCK_SELLERS`.
  * 2. In Stage 5, when you paste your Google Sheet's "Publish to Web (CSV)" link into `.env`,
  *    this file automatically fetches your live Google Sheet rows, filters to `status = APPROVED`,
- *    checks `featured_until` dates, and caches results for 5 minutes so pages load in 0ms!
- * 3. Your React components never need to know whether data came from Google Sheets or local data.
+ *    enforces `featured_until` and `subscription_end_date` expiry dates automatically,
+ *    and caches results for 5 minutes so page transitions are 0ms!
+ * 3. Your React components never need to change when switching from sample data to live Google Sheets.
  */
 
 import { MOCK_LISTINGS } from '../data/mockListings';
 import { MOCK_SELLERS } from '../data/mockSellers';
+import { EQUIPMENT_CATEGORIES } from '../data/categories';
 
 const CACHE_KEY_LISTINGS = 'equiplink_listings_cache_v1';
+const CACHE_KEY_SELLERS = 'equiplink_sellers_cache_v1';
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
 /**
- * Lightweight RFC-4180 compliant CSV parser (handles commas inside quoted descriptions)
+ * Lightweight RFC-4180 compliant CSV parser (handles commas & newlines inside quoted cells)
  */
 export function parseCsvToObjects(csvText) {
   const rows = [];
@@ -70,11 +73,17 @@ export function parseCsvToObjects(csvText) {
   });
 }
 
+function getDefaultCategoryImage(categoryName = '') {
+  const match = EQUIPMENT_CATEGORIES.find(
+    (c) => c.name.toLowerCase() === String(categoryName).toLowerCase()
+  );
+  return match ? match.image : '/images/equipment/excavator.jpg';
+}
+
 /**
- * Normalizes a raw row (from Google Sheets CSV or Mock data) and enforces
- * automated Featured/Subscription expiry rules.
+ * Normalizes a raw listing row and enforces automated Featured expiry dates.
  */
-function normalizeListing(raw) {
+export function normalizeListing(raw) {
   const todayIso = new Date().toISOString().slice(0, 10);
   const rawFeatured =
     raw.is_featured === true ||
@@ -84,6 +93,18 @@ function normalizeListing(raw) {
   const featuredUntil = raw.featured_until ? String(raw.featured_until).trim() : '';
   const isFeaturedActive =
     rawFeatured && (!featuredUntil || featuredUntil >= todayIso);
+
+  const mainImage =
+    raw.main_image_url && String(raw.main_image_url).trim()
+      ? String(raw.main_image_url).trim()
+      : getDefaultCategoryImage(raw.category);
+
+  const parsedGallery = raw.gallery_urls
+    ? String(raw.gallery_urls)
+        .split(',')
+        .map((u) => u.trim())
+        .filter(Boolean)
+    : [];
 
   return {
     ...raw,
@@ -96,12 +117,41 @@ function normalizeListing(raw) {
       String(raw.negotiable).toUpperCase() === 'TRUE' ||
       String(raw.negotiable).toUpperCase() === 'YES',
     is_featured: isFeaturedActive,
-    gallery_list: raw.gallery_urls
-      ? String(raw.gallery_urls)
-          .split(',')
-          .map((u) => u.trim())
-          .filter(Boolean)
-      : [raw.main_image_url].filter(Boolean),
+    main_image_url: mainImage,
+    gallery_list: parsedGallery.length > 0 ? parsedGallery : [mainImage],
+  };
+}
+
+/**
+ * Normalizes a raw seller row and enforces automated Subscription expiry dates.
+ */
+export function normalizeSeller(raw) {
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const subEnd = raw.subscription_end_date
+    ? String(raw.subscription_end_date).trim()
+    : '';
+  const rawTier = String(raw.plan_tier || 'FREE').toUpperCase();
+
+  // Automatically revert paid tier to FREE if subscription_end_date has passed
+  const activeTier =
+    rawTier !== 'FREE' && subEnd && subEnd < todayIso ? 'FREE' : rawTier;
+
+  const slug =
+    raw.slug && String(raw.slug).trim()
+      ? String(raw.slug).trim()
+      : String(raw.name || raw.seller_id || 'dealer')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '');
+
+  return {
+    ...raw,
+    slug,
+    plan_tier: activeTier,
+    verified_nif:
+      raw.verified_nif === true ||
+      String(raw.verified_nif).toUpperCase() === 'TRUE' ||
+      String(raw.verified_nif).toUpperCase() === 'YES',
   };
 }
 
@@ -127,7 +177,7 @@ export async function fetchApprovedListings({ forceRefresh = false } = {}) {
         }
       }
     } catch {
-      // Ignore storage errors in private browsing
+      // Ignore storage errors
     }
   }
 
@@ -158,6 +208,81 @@ export async function fetchApprovedListings({ forceRefresh = false } = {}) {
   }
 }
 
-export async function fetchVerifiedSellers() {
-  return MOCK_SELLERS;
+export async function fetchVerifiedSellers({ forceRefresh = false } = {}) {
+  const sellersUrl = import.meta.env.VITE_GOOGLE_SHEETS_SELLERS_CSV_URL;
+  if (!sellersUrl) {
+    return MOCK_SELLERS.map(normalizeSeller);
+  }
+
+  if (!forceRefresh) {
+    try {
+      const cached = sessionStorage.getItem(CACHE_KEY_SELLERS);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Date.now() - parsed.timestamp < CACHE_TTL_MS) {
+          return parsed.data;
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  try {
+    const response = await fetch(sellersUrl);
+    if (!response.ok) throw new Error('Failed to fetch Google Sheet Sellers CSV');
+    const csvText = await response.text();
+    const parsed = parseCsvToObjects(csvText).map(normalizeSeller);
+
+    if (parsed.length > 0) {
+      try {
+        sessionStorage.setItem(
+          CACHE_KEY_SELLERS,
+          JSON.stringify({ timestamp: Date.now(), data: parsed })
+        );
+      } catch {
+        // Ignore quota errors
+      }
+      return parsed;
+    }
+    return MOCK_SELLERS.map(normalizeSeller);
+  } catch (err) {
+    console.warn('Falling back to built-in sellers:', err);
+    return MOCK_SELLERS.map(normalizeSeller);
+  }
+}
+
+/**
+ * Submits a new seller equipment listing to the Google Apps Script `Submissions` queue.
+ * If no Apps Script URL is configured yet, returns `{ mode: 'local_preview' }` so the UI
+ * lets the seller send the structured listing + photos straight to Admin WhatsApp in 1 tap.
+ */
+export async function submitEquipmentListing(payload) {
+  // Anti-bot honeypot check
+  if (payload.website_honeypot) {
+    return { ok: true, mode: 'honeypot_blocked' };
+  }
+
+  const scriptUrl = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_SUBMISSION_URL;
+  if (!scriptUrl) {
+    return { ok: true, mode: 'local_preview' };
+  }
+
+  const response = await fetch(scriptUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8',
+    },
+    body: JSON.stringify({
+      ...payload,
+      status: 'PENDING',
+      created_at: new Date().toISOString().slice(0, 10),
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error('Submission webhook returned an error');
+  }
+
+  return { ok: true, mode: 'google_sheets' };
 }

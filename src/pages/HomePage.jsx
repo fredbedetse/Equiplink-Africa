@@ -386,7 +386,7 @@ export default function HomePage() {
             {sellers.slice(0, 3).map((seller) => (
               <Link
                 key={seller.seller_id}
-                to="/dealers"
+                to={`/dealers/${seller.slug}`}
                 className="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-amber-400 bg-slate-50/60 hover:bg-white transition"
               >
                 <div className="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">

@@ -535,12 +535,16 @@ export default function EquipmentDetailPage() {
               )}
 
               <Link
-                to={`/equipment?seller=${encodeURIComponent(listing.seller_id)}`}
+                to={
+                  sellerProfile?.slug
+                    ? `/dealers/${sellerProfile.slug}`
+                    : `/equipment?seller=${encodeURIComponent(listing.seller_id)}`
+                }
                 className="block w-full text-center py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 hover:text-amber-950 font-bold text-xs sm:text-sm transition"
               >
                 {language === 'fr'
-                  ? 'Voir toutes les machines de ce vendeur →'
-                  : 'View All Machines from This Seller →'}
+                  ? 'Ouvrir la boutique de ce vendeur →'
+                  : 'Open Seller Fleet Storefront →'}
               </Link>
             </div>
           </div>

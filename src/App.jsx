@@ -7,7 +7,9 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import BrowsePage from './pages/BrowsePage';
 import EquipmentDetailPage from './pages/EquipmentDetailPage';
-import { StagePlaceholderRoute } from './pages/StagePreviewRoutes';
+import DealersPage from './pages/DealersPage';
+import PricingPage from './pages/PricingPage';
+import SellEquipmentPage from './pages/SellEquipmentPage';
 
 export default function App() {
   return (
@@ -21,36 +23,10 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/equipment" element={<BrowsePage />} />
               <Route path="/equipment/:id" element={<EquipmentDetailPage />} />
-              <Route
-                path="/dealers"
-                element={
-                  <StagePlaceholderRoute
-                    stageNumber={4}
-                    title="Verified Dealers & Fleet Storefronts"
-                    description="In Stage 4, we will build the full Verified Dealers Directory and dedicated fleet pages for Starter, Pro, and Enterprise subscribers."
-                  />
-                }
-              />
-              <Route
-                path="/pricing"
-                element={
-                  <StagePlaceholderRoute
-                    stageNumber={4}
-                    title="Seller Subscriptions ($0, $10, $25, $49)"
-                    description="In Stage 4, we will build the interactive Pricing & Advertising plans page with one-tap Mobile Money / WhatsApp upgrade links."
-                  />
-                }
-              />
-              <Route
-                path="/sell"
-                element={
-                  <StagePlaceholderRoute
-                    stageNumber={4}
-                    title="List Your Equipment Free"
-                    description="In Stage 4 & Stage 5, we will build the Seller Equipment Submission Form + WhatsApp Concierge flow connected to Google Sheets."
-                  />
-                }
-              />
+              <Route path="/dealers" element={<DealersPage />} />
+              <Route path="/dealers/:slug" element={<DealersPage />} />
+              <Route path="/pricing" element={<PricingPage />} />
+              <Route path="/sell" element={<SellEquipmentPage />} />
             </Routes>
           </main>
           <Footer />
