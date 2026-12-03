@@ -21,7 +21,7 @@ import EquipmentCard from '../components/EquipmentCard';
  */
 const APPROX_USD_RATES = {
   USD: 1,
-  BIF: 1 / 2900,
+  BIF: 1 / 6350,
   RWF: 1 / 1350,
   UGX: 1 / 3700,
   KES: 1 / 130,

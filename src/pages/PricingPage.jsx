@@ -14,7 +14,7 @@ import { SUBSCRIPTION_PLANS } from '../data/countries';
 import { buildAdminWhatsAppUrl } from '../utils/whatsapp';
 
 const LOCAL_FX_HINTS = {
-  BI: { rate: 2900, symbol: 'BIF' },
+  BI: { rate: 6350, symbol: 'BIF' },
   RW: { rate: 1350, symbol: 'RWF' },
   UG: { rate: 3700, symbol: 'UGX' },
   KE: { rate: 130, symbol: 'KES' },
@@ -27,7 +27,7 @@ export default function PricingPage() {
 
   const formatLocalApprox = (usd) => {
     if (!usd) return language === 'fr' ? 'Gratuit à vie' : 'Free forever';
-    const approx = Math.round((usd * fx.rate) / 500) * 500;
+    const approx = Math.round(usd * fx.rate);
     return `≈ ${new Intl.NumberFormat('en-US').format(approx)} ${fx.symbol} / ${
       language === 'fr' ? 'mois' : 'mo'
     }`;
