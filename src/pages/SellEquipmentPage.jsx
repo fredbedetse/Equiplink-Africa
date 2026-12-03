@@ -155,6 +155,35 @@ export default function SellEquipmentPage() {
               : 'Tap the green button below to send your pre-filled machine sheet and attach 3–5 real photos straight from your phone gallery for rapid approval.'}
           </p>
 
+          {/* Easy Step-by-Step WhatsApp Photo Guide */}
+          <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 sm:p-5 text-left max-w-xl mx-auto space-y-2 text-xs sm:text-sm text-slate-800">
+            <div className="font-extrabold text-emerald-950 flex items-center gap-2">
+              <Camera className="w-4 h-4 text-emerald-700 shrink-0" />
+              <span>
+                {language === 'fr'
+                  ? 'Comment joindre vos photos en 15 secondes :'
+                  : 'How to attach your photos in 15 seconds:'}
+              </span>
+            </div>
+            <ol className="list-decimal pl-5 space-y-1 text-slate-700">
+              <li>
+                {language === 'fr'
+                  ? 'Appuyez sur le bouton vert WhatsApp ci-dessous.'
+                  : 'Tap the green WhatsApp button below.'}
+              </li>
+              <li>
+                {language === 'fr'
+                  ? 'Envoyez le message pré-rempli avec les détails de votre machine.'
+                  : 'Send the pre-filled message with your machine details.'}
+              </li>
+              <li>
+                {language === 'fr'
+                  ? 'Appuyez sur l’icône 📷 / 📎 dans WhatsApp pour sélectionner 3 à 5 photos depuis votre téléphone.'
+                  : 'Tap the 📷 Camera / 📎 Gallery icon inside WhatsApp to send 3–5 photos from your phone.'}
+              </li>
+            </ol>
+          </div>
+
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href={structuredWhatsAppSummary}
@@ -589,19 +618,23 @@ export default function SellEquipmentPage() {
               />
             </div>
 
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
-                {language === 'fr'
-                  ? 'Lien Photo (Optionnel — ou envoyez vos photos sur WhatsApp après validation)'
-                  : 'Photo URL (Optional — or send camera photos via WhatsApp on next step)'}
-              </label>
-              <input
-                type="url"
-                value={form.main_image_url}
-                onChange={(e) => handleChange('main_image_url', e.target.value)}
-                placeholder="https://..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm"
-              />
+            {/* Zero-Friction WhatsApp Photo Box (Replaces confusing URL input) */}
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <Camera className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs sm:text-sm font-extrabold text-emerald-950">
+                  {language === 'fr'
+                    ? 'Photos de la Machine — Aucun lien requis ici !'
+                    : 'Equipment Photos — No upload or link needed here!'}
+                </div>
+                <p className="text-xs text-slate-700 leading-relaxed">
+                  {language === 'fr'
+                    ? 'Remplissez simplement cette fiche et cliquez sur Valider ci-dessous. À l’écran suivant, un seul clic ouvre WhatsApp pour envoyer 3 à 5 photos directement depuis l’appareil photo ou la galerie de votre téléphone.'
+                    : 'Simply complete this form and tap Submit below. On the next screen, one tap opens WhatsApp so you can send 3–5 photos straight from your phone camera or gallery.'}
+                </p>
+              </div>
             </div>
           </div>
 
