@@ -133,15 +133,22 @@ export default function Footer() {
               <span>🇧🇮 Burundi (Bujumbura, Gitega, Ngozi)</span>
             </li>
             <li>🇷🇼 Rwanda (Kigali, Musanze, Rubavu)</li>
-            <li>🇺🇬 Uganda (Kampala, Jinja, Mbarara)</li>
+            <li>
+              🇺🇬 {language === 'fr' ? 'Ouganda' : 'Uganda'} (Kampala, Jinja, Mbarara)
+            </li>
             <li>🇰🇪 Kenya (Nairobi, Mombasa, Kisumu)</li>
-            <li>🇹🇿 Tanzania (Dar es Salaam, Arusha, Mwanza)</li>
+            <li>
+              🇹🇿 {language === 'fr' ? 'Tanzanie' : 'Tanzania'} (Dar es Salaam, Arusha, Mwanza)
+            </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500 px-4">
-        © {new Date().getFullYear()} EquipLink Africa. Built for East Africa’s Builders, Fleet Owners & Contractors.
+        © {new Date().getFullYear()} EquipLink Africa.{' '}
+        {language === 'fr'
+          ? 'Conçu pour les entreprises BTP, propriétaires d’engins et concessionnaires d’Afrique de l’Est.'
+          : 'Built for East Africa’s Builders, Fleet Owners & Contractors.'}
       </div>
     </footer>
   );

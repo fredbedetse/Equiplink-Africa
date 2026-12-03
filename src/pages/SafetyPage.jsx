@@ -203,27 +203,30 @@ export default function SafetyPage() {
 }
 
 export function NotFoundPage() {
+  const { language } = useMarketplace();
   return (
     <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-5">
       <div className="text-5xl font-black text-amber-500">404</div>
       <h1 className="text-2xl font-extrabold text-slate-900">
-        Page Not Found
+        {language === 'fr' ? 'Page Introuvable' : 'Page Not Found'}
       </h1>
       <p className="text-sm text-slate-600">
-        The page you are looking for may have moved. Explore verified construction machinery below.
+        {language === 'fr'
+          ? 'La page que vous recherchez a peut-être été déplacée. Parcourez les engins vérifiés ci-dessous.'
+          : 'The page you are looking for may have moved. Explore verified construction machinery below.'}
       </p>
       <div className="flex items-center justify-center gap-3">
         <Link
           to="/equipment"
           className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition"
         >
-          Browse Equipment
+          {language === 'fr' ? 'Catalogue Engins' : 'Browse Equipment'}
         </Link>
         <Link
           to="/"
           className="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-6 py-3 rounded-xl transition"
         >
-          Home
+          {language === 'fr' ? 'Accueil' : 'Home'}
         </Link>
       </div>
     </div>

@@ -15,6 +15,11 @@ import {
 } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { sanitizeWhatsAppNumber } from '../utils/whatsapp';
+import {
+  localizeCountry,
+  localizeSellerBio,
+  localizeSellerName,
+} from '../utils/localize';
 import EquipmentCard from '../components/EquipmentCard';
 
 function TierBadge({ tier, language }) {
@@ -131,19 +136,23 @@ export default function DealersPage() {
                   {selectedDealer.verified_nif && (
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      NIF / RC Verified
+                      {language === 'fr' ? 'NIF / RC Vérifié' : 'NIF / RC Verified'}
                     </span>
                   )}
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
-                  {selectedDealer.name}
+                  {localizeSellerName(selectedDealer.name, language)}
                 </h1>
 
                 <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300">
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="w-4 h-4 text-amber-400" />
-                    {selectedDealer.address || `${selectedDealer.city}, ${selectedDealer.country}`}
+                    {selectedDealer.address ||
+                      `${selectedDealer.city}, ${localizeCountry(
+                        selectedDealer.country,
+                        language
+                      )}`}
                   </span>
                   <span>
                     •{' '}
@@ -154,7 +163,7 @@ export default function DealersPage() {
                 </div>
 
                 <p className="text-sm text-slate-300 max-w-2xl pt-1 leading-relaxed">
-                  {selectedDealer.bio}
+                  {localizeSellerBio(selectedDealer, language)}
                 </p>
               </div>
             </div>
@@ -312,10 +321,13 @@ export default function DealersPage() {
             const count = listings.filter(
               (l) => l.seller_id === seller.seller_id
             ).length;
+            const localizedDealerName = localizeSellerName(seller.name, language);
             const waUrl = `https://wa.me/${sanitizeWhatsAppNumber(
               seller.whatsapp_number
             )}?text=${encodeURIComponent(
-              `Hello ${seller.name}, I found your company on EquipLink Africa.`
+              language === 'fr'
+                ? `Bonjour ${localizedDealerName}, j'ai trouvé votre entreprise sur EquipLink Africa.`
+                : `Hello ${localizedDealerName}, I found your company on EquipLink Africa.`
             )}`;
 
             return (
@@ -334,12 +346,12 @@ export default function DealersPage() {
                           to={`/dealers/${seller.slug}`}
                           className="text-lg font-extrabold text-slate-900 hover:text-amber-600 transition"
                         >
-                          {seller.name}
+                          {localizedDealerName}
                         </Link>
                         <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-0.5">
                           <MapPin className="w-3.5 h-3.5 text-amber-500" />
                           <span>
-                            {seller.city}, {seller.country}
+                            {seller.city}, {localizeCountry(seller.country, language)}
                           </span>
                         </div>
                       </div>
@@ -351,7 +363,7 @@ export default function DealersPage() {
                     {seller.verified_nif && (
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        NIF Verified
+                        {language === 'fr' ? 'NIF Vérifié' : 'NIF Verified'}
                       </span>
                     )}
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full">
@@ -361,7 +373,7 @@ export default function DealersPage() {
                   </div>
 
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    {seller.bio}
+                    {localizeSellerBio(seller, language)}
                   </p>
                 </div>
 

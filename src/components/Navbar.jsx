@@ -154,7 +154,7 @@ export default function Navbar() {
               EquipLink <span className="text-amber-400">Africa</span>
             </div>
             <div className="text-[11px] text-slate-400 font-medium">
-              Burundi • EAC Machinery
+              {language === 'fr' ? 'Burundi • Engins BTP EAC' : 'Burundi • EAC Machinery'}
             </div>
           </div>
         </Link>

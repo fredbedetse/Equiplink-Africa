@@ -12,6 +12,11 @@ import {
 } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { EQUIPMENT_CATEGORIES } from '../data/categories';
+import {
+  localizeCountry,
+  localizeSellerBio,
+  localizeSellerName,
+} from '../utils/localize';
 import CategoryIcon from '../components/CategoryIcon';
 import EquipmentCard from '../components/EquipmentCard';
 
@@ -395,15 +400,20 @@ export default function HomePage() {
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <h3 className="font-bold text-slate-900 text-sm truncate">
-                      {seller.name}
+                      {localizeSellerName(seller.name, language)}
                     </h3>
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   </div>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    {seller.city}, {seller.country} • {seller.plan_tier}
+                    {seller.city}, {localizeCountry(seller.country, language)} •{' '}
+                    {seller.plan_tier === 'ENTERPRISE'
+                      ? language === 'fr'
+                        ? 'Concessionnaire Officiel'
+                        : 'Official Dealer'
+                      : seller.plan_tier}
                   </p>
                   <p className="text-xs text-slate-600 mt-1.5 line-clamp-2">
-                    {seller.bio}
+                    {localizeSellerBio(seller, language)}
                   </p>
                 </div>
               </Link>

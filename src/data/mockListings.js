@@ -1,6 +1,6 @@
 /**
- * Sample Approved Listings (Matches Tab 1: `Listings` 28-column Google Sheet structure)
- * Covers all 11 official categories across Burundi (default) + EAC partners.
+ * Sample Approved Listings (Matches Tab 1: `Listings` Google Sheet structure)
+ * Includes complete bilingual English & French (`title_fr`, `description_fr`) content.
  */
 
 export const MOCK_LISTINGS = [
@@ -8,6 +8,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-000',
     status: 'APPROVED',
     title: 'Komatsu Heavy-Duty Wheel Loader (With Experienced Operator)',
+    title_fr: 'Chargeuse sur Pneus Komatsu Robuste (Avec Opérateur Expérimenté)',
     category: 'Wheel loaders',
     listing_type: 'RENT',
     price_amount: 0,
@@ -25,6 +26,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Heavy-duty Komatsu articulated front-end wheel loader with toothed rock/earthmoving bucket, available immediately for rent in Burundi. Comes with a skilled, experienced operator. Ideal for road construction, quarry loading, sand/aggregate handling, and site clearing. Rental rate is negotiable based on project duration and location — contact directly via WhatsApp or phone call.',
+    description_fr:
+      'Chargeuse frontale articulée Komatsu robuste équipée d’un godet à dents pour roche et terrassement, disponible immédiatement à la location au Burundi. Livrée avec un opérateur qualifié et expérimenté. Idéale pour les chantiers routiers, chargement en carrière, manutention de sable/gravier et déblaiement. Tarif négociable selon la durée et le site du chantier — contactez-nous directement sur WhatsApp ou par téléphone.',
     main_image_url: '/images/equipment/komatsu-wheel-loader-bdi.jpg',
     gallery_urls: '/images/equipment/komatsu-wheel-loader-bdi.jpg',
     seller_id: 'SEL-BDI-00',
@@ -40,6 +43,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-001',
     status: 'APPROVED',
     title: 'CAT 320D Hydraulic Crawler Excavator (20 Ton)',
+    title_fr: 'Pelle Hydraulique sur Chenilles CAT 320D (20 Tonnes)',
     category: 'Excavators',
     listing_type: 'RENT',
     price_amount: 240,
@@ -57,6 +61,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Heavy-duty 20-ton CAT 320D excavator with 1.1m³ rock bucket and auxiliary hydraulic hammer lines. Fully serviced at our Ngagara yard. Experienced operator included; fuel supplied by renter. Ideal for roadworks, deep foundations, and quarry excavation.',
+    description_fr:
+      'Pelle hydraulique sur chenilles CAT 320D de 20 tonnes avec godet roche de 1,1 m³ et lignes hydrauliques auxiliaires pour brise-roche (BRH). Entièrement révisée à notre dépôt de Ngagara. Opérateur expérimenté inclus ; carburant à la charge du locataire. Parfaite pour travaux routiers, fondations profondes et excavation en carrière.',
     main_image_url: '/images/equipment/excavator.jpg',
     gallery_urls: '/images/equipment/excavator.jpg,/images/equipment/spare-parts.jpg',
     seller_id: 'SEL-BDI-01',
@@ -72,6 +78,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-002',
     status: 'APPROVED',
     title: 'Sinotruk HOWO 371HP 6x4 Dump Truck (20m³ Tipper)',
+    title_fr: 'Camion Benne Sinotruk HOWO 371 CV 6x4 (Benne 20 m³)',
     category: 'Dump trucks',
     listing_type: 'RENT',
     price_amount: 1150000,
@@ -89,6 +96,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Reinforced quarry-spec 10-wheeler HOWO 371HP tipper truck stationed in Gitega. Ready for sand, laterite, and crushed stone haulage in Gitega, Ngozi, and Muyinga. Fleet of 4 identical units available for multi-truck contracts.',
+    description_fr:
+      'Camion benne 10 roues HOWO 371 CV à caisse carrière renforcée basé à Gitega. Prêt pour le transport de sable, latérite et concassé à Gitega, Ngozi et Muyinga. Flotte de 4 camions identiques disponible pour contrats multi-camions.',
     main_image_url: '/images/equipment/dump-truck.jpg',
     gallery_urls: '/images/equipment/dump-truck.jpg',
     seller_id: 'SEL-BDI-02',
@@ -104,6 +113,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-003',
     status: 'APPROVED',
     title: 'XCMG LW500FN 5-Ton Wheel Loader (3.0m³ Bucket)',
+    title_fr: 'Chargeuse sur Pneus XCMG LW500FN 5 Tonnes (Godet 3,0 m³)',
     category: 'Wheel loaders',
     listing_type: 'BOTH',
     price_amount: 195,
@@ -121,6 +131,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'High-breakout 5-ton articulated front-end wheel loader available for daily/monthly quarry rental ($195/day) or outright purchase ($38,500 USD). New radial quarry tires fitted last month.',
+    description_fr:
+      'Chargeuse frontale articulée de 5 tonnes à forte capacité d’arrachement, disponible en location journalière/mensuelle (195 $/jour) ou à l’achat direct (38 500 $ USD). Pneus radiaux carrière neufs montés le mois dernier.',
     main_image_url: '/images/equipment/wheel-loader.jpg',
     gallery_urls: '/images/equipment/wheel-loader.jpg',
     seller_id: 'SEL-BDI-01',
@@ -136,6 +148,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-004',
     status: 'APPROVED',
     title: 'Perkins 150 kVA Soundproof Diesel Generator (3-Phase)',
+    title_fr: 'Groupe Électrogène Diesel Insonorisé Perkins 150 kVA (Triphasé)',
     category: 'Generators',
     listing_type: 'RENT',
     price_amount: 95,
@@ -153,6 +166,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Ultra-quiet weatherproof canopy 150 kVA / 120 kW industrial generator with automatic transfer switch (ATS) panel. Reliable prime or standby power for concrete batching plants, hotels, mines, and construction sites.',
+    description_fr:
+      'Groupe électrogène industriel capoté ultra-silencieux de 150 kVA / 120 kW avec inverseur automatique (ATS). Alimentation principale ou de secours fiable pour centrales à béton, hôtels, mines et chantiers de construction.',
     main_image_url: '/images/equipment/generator.jpg',
     gallery_urls: '/images/equipment/generator.jpg',
     seller_id: 'SEL-BDI-03',
@@ -168,6 +183,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-005',
     status: 'APPROVED',
     title: 'Komatsu GD655-5 Motor Grader with Rear Ripper',
+    title_fr: 'Niveleuse Routière Komatsu GD655-5 avec Ripper Arrière',
     category: 'Graders',
     listing_type: 'RENT',
     price_amount: 280,
@@ -185,6 +201,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Precision 14-foot moldboard motor grader with 5-shank rear scarifier/ripper. Currently completing feeder road grading near Rumonge; ready for immediate mobilization anywhere in Burundi.',
+    description_fr:
+      'Niveleuse de précision équipée d’une lame de 4,27 m et d’un scarificateur/ripper arrière à 5 dents. Termine actuellement un reprofilage de piste près de Rumonge ; prête pour mobilisation immédiate partout au Burundi.',
     main_image_url: '/images/equipment/grader.jpg',
     gallery_urls: '/images/equipment/grader.jpg',
     seller_id: 'SEL-BDI-01',
@@ -200,6 +218,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-006',
     status: 'APPROVED',
     title: 'Dynapac CA250D 12-Ton Vibratory Soil Compactor',
+    title_fr: 'Compacteur Vibrant Monobille Dynapac CA250D (12 Tonnes)',
     category: 'Compactors',
     listing_type: 'RENT',
     price_amount: 950000,
@@ -217,6 +236,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Smooth single-drum vibratory road roller with padfoot shell kit optional. Strong compaction performance on road sub-bases, dam embankments, and industrial warehouse pads.',
+    description_fr:
+      'Rouleau compacteur vibrant monobille lisse (kit pieds dameurs disponible en option). Excellente performance de compactage pour couches de fondation routières, digues et plateformes industrielles.',
     main_image_url: '/images/equipment/compactor.jpg',
     gallery_urls: '/images/equipment/compactor.jpg',
     seller_id: 'SEL-BDI-02',
@@ -232,6 +253,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-007',
     status: 'APPROVED',
     title: 'CAT D6R XL Track Bulldozer with 3-Shank Ripper',
+    title_fr: 'Bulldozer sur Chenilles CAT D6R XL avec Ripper 3 Dents',
     category: 'Bulldozers',
     listing_type: 'RENT',
     price_amount: 320,
@@ -249,6 +271,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Reliable mechanical-injection CAT D6R XL bulldozer (200 HP) suited for land clearing, mining overburden stripping, and steep road cut-and-fill operations. Undercarriage at 80% life remaining.',
+    description_fr:
+      'Bulldozer CAT D6R XL fiable à injection mécanique (200 CV), conçu pour le défrichement, découverture minière et ouverture de pistes en relief escarpé. Train de chaînes à 80 % de potentiel restant.',
     main_image_url: '/images/equipment/bulldozer.jpg',
     gallery_urls: '/images/equipment/bulldozer.jpg',
     seller_id: 'SEL-BDI-01',
@@ -264,6 +288,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-008',
     status: 'APPROVED',
     title: 'Shacman F3000 9m³ Concrete Transit Mixer Truck',
+    title_fr: 'Camion Malaxeur à Béton Shacman F3000 (Toupie 9 m³)',
     category: 'Concrete mixers',
     listing_type: 'SALE',
     price_amount: 44000,
@@ -281,6 +306,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Clean 9-cubic-meter transit concrete mixer powered by Weichai 336HP engine and Italian PMP hydraulic drum reducer. Duty paid in Burundi with clean registration card—ready for immediate ownership transfer.',
+    description_fr:
+      'Camion toupie à béton de 9 m³ en excellent état, moteur Weichai 336 CV et réducteur hydraulique italien PMP. Dédouané au Burundi avec carte rose en règle — prêt pour mutation immédiate.',
     main_image_url: '/images/equipment/mixer.jpg',
     gallery_urls: '/images/equipment/mixer.jpg',
     seller_id: 'SEL-BDI-03',
@@ -296,6 +323,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-009',
     status: 'APPROVED',
     title: 'Massey Ferguson MF 385 4WD Agricultural Tractor (85 HP)',
+    title_fr: 'Tracteur Agricole 4x4 Massey Ferguson MF 385 (85 CV)',
     category: 'Agricultural machinery',
     listing_type: 'RENT',
     price_amount: 550000,
@@ -313,6 +341,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       '85 HP 4WD farm tractor equipped with 3-disc plough and heavy disc harrow. Available for commercial estate land preparation and cooperative farming projects in Ngozi, Kayanza, and Kirundo.',
+    description_fr:
+      'Tracteur agricole 4x4 de 85 CV équipé d’une charrue à 3 disques et d’un pulvériseur lourd. Disponible pour préparation des sols de domaines agricoles et coopératives à Ngozi, Kayanza et Kirundo.',
     main_image_url: '/images/equipment/tractor.jpg',
     gallery_urls: '/images/equipment/tractor.jpg',
     seller_id: 'SEL-BDI-04',
@@ -328,6 +358,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-BDI-010',
     status: 'APPROVED',
     title: 'CAT 320 / 323 Rock Bucket (1.2m³) + Track Chain & Tooth Kit',
+    title_fr: 'Godet Roche CAT 320 / 323 (1,2 m³) + Chaîne de Chenille & Dents',
     category: 'Construction equipment spare parts',
     listing_type: 'SALE',
     price_amount: 3400,
@@ -345,6 +376,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Brand-new heavy-duty reinforced quarry rock bucket with 5 J350 replaceable teeth, side cutters, and 80mm pins. Also in stock in Bujumbura: Perkins/CAT filter kits, hydraulic seal kits, and track rollers.',
+    description_fr:
+      'Godet roche carrière renforcé neuf avec 5 dents remplaçables série J350, couteaux latéraux et axes de 80 mm. Également en stock à Bujumbura : kits de filtres Perkins/CAT, joints hydrauliques et galets de chenille.',
     main_image_url: '/images/equipment/spare-parts.jpg',
     gallery_urls: '/images/equipment/spare-parts.jpg,/images/equipment/excavator.jpg',
     seller_id: 'SEL-BDI-03',
@@ -360,6 +393,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-RWA-011',
     status: 'APPROVED',
     title: 'Tadano QY50KA 50-Ton Mobile Telescopic Truck Crane',
+    title_fr: 'Grue Mobile Télescopique Tadano QY50KA (50 Tonnes)',
     category: 'Cranes',
     listing_type: 'RENT',
     price_amount: 450,
@@ -377,6 +411,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Certified 50-ton mobile crane with 42m main boom + jib, valid load-test certificate, and certified rigger/operator crew. Available in Kigali and for cross-border bridge/industrial lifts in Burundi & Uganda.',
+    description_fr:
+      'Grue mobile certifiée de 50 tonnes avec flèche principale de 42 m + fléchette, certificat d’épreuve valide et équipe grutier/élingueur certifiée. Disponible à Kigali et pour levages industriels ou ponts au Burundi et en Ouganda.',
     main_image_url: '/images/equipment/crane.jpg',
     gallery_urls: '/images/equipment/crane.jpg',
     seller_id: 'SEL-RWA-01',
@@ -392,6 +428,7 @@ export const MOCK_LISTINGS = [
     id: 'EQ-KEN-012',
     status: 'APPROVED',
     title: '2019 Komatsu PC200-8M0 Hydraulic Excavator (Direct Import)',
+    title_fr: 'Pelle Hydraulique Komatsu PC200-8M0 de 2019 (Import Direct)',
     category: 'Excavators',
     listing_type: 'SALE',
     price_amount: 58000,
@@ -409,6 +446,8 @@ export const MOCK_LISTINGS = [
     availability: 'Available Now',
     description:
       'Clean ex-Japan Komatsu PC200-8M0 inspected in Nairobi Industrial Area. Dry engine & main hydraulic pump, original paint. Low-bed cross-border delivery available to Kampala, Kigali, Bujumbura, and Arusha.',
+    description_fr:
+      'Pelle Komatsu PC200-8M0 ex-Japon très propre, inspectée dans la zone industrielle de Nairobi. Moteur et pompe hydraulique principale secs, peinture d’origine. Livraison transfrontalière sur porte-char vers Kampala, Kigali, Bujumbura et Arusha.',
     main_image_url: '/images/equipment/excavator.jpg',
     gallery_urls: '/images/equipment/excavator.jpg',
     seller_id: 'SEL-KEN-01',

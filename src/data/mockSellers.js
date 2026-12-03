@@ -1,5 +1,6 @@
 /**
  * Sample Verified Sellers & Dealers (Matches Tab 2: `Sellers` in Google Sheets)
+ * Includes full English and French (`bio_fr`) descriptions.
  */
 
 export const MOCK_SELLERS = [
@@ -17,6 +18,8 @@ export const MOCK_SELLERS = [
     member_since: '2026',
     subscription_end_date: '2027-12-31',
     bio: 'Direct owner-operated heavy construction equipment available for immediate site mobilization across Burundi with experienced operators.',
+    bio_fr:
+      'Équipements lourds de génie civil exploités en direct par le propriétaire, disponibles pour mobilisation immédiate sur tout le territoire du Burundi avec opérateurs expérimentés.',
   },
   {
     seller_id: 'SEL-BDI-01',
@@ -32,6 +35,8 @@ export const MOCK_SELLERS = [
     member_since: '2025',
     subscription_end_date: '2027-06-30',
     bio: 'Leading importer and rental fleet operator of Caterpillar, Komatsu, and Sinotruk earthmoving equipment in Burundi.',
+    bio_fr:
+      'Importateur de référence et loueur de flottes de terrassement Caterpillar, Komatsu et Sinotruk basé dans la Zone Industrielle de Ngagara à Bujumbura.',
   },
   {
     seller_id: 'SEL-BDI-02',
@@ -47,6 +52,8 @@ export const MOCK_SELLERS = [
     member_since: '2026',
     subscription_end_date: '2027-04-15',
     bio: 'Heavy earthmoving, road compaction, and quarry aggregate transport across central Burundi (Gitega, Ngozi, Karuzi).',
+    bio_fr:
+      'Spécialiste du terrassement lourd, compactage routier et transport d’agrégats de carrière dans le centre et le nord du Burundi (Gitega, Ngozi, Karuzi).',
   },
   {
     seller_id: 'SEL-BDI-03',
@@ -62,6 +69,8 @@ export const MOCK_SELLERS = [
     member_since: '2026',
     subscription_end_date: '2027-03-31',
     bio: 'Perkins & Cummins soundproof diesel generators, concrete mixers, and spare parts for commercial construction sites.',
+    bio_fr:
+      'Location et vente de groupes électrogènes insonorisés Perkins & Cummins, camions malaxeurs à béton et pièces détachées d’origine pour chantiers BTP.',
   },
   {
     seller_id: 'SEL-BDI-04',
@@ -77,6 +86,8 @@ export const MOCK_SELLERS = [
     member_since: '2026',
     subscription_end_date: '',
     bio: 'Agricultural tractors, plough attachments, and tipper trucks available for seasonal hire in Northern Burundi.',
+    bio_fr:
+      'Tracteurs agricoles 4x4, charrues à disques et camions bennes disponibles en location saisonnière dans le nord du Burundi (Ngozi, Kayanza, Kirundo).',
   },
   {
     seller_id: 'SEL-RWA-01',
@@ -92,6 +103,8 @@ export const MOCK_SELLERS = [
     member_since: '2026',
     subscription_end_date: '2027-06-30',
     bio: 'Cross-border crane, grader, and bulldozer deployment across Rwanda, Burundi, and Eastern DRC.',
+    bio_fr:
+      'Déploiement transfrontalier de grues mobiles certifiées, niveleuses et bulldozers au Rwanda, au Burundi et à l’Est de la RDC.',
   },
   {
     seller_id: 'SEL-KEN-01',
@@ -107,5 +120,7 @@ export const MOCK_SELLERS = [
     member_since: '2026',
     subscription_end_date: '2027-05-20',
     bio: 'Direct exporter of inspected Japanese/European excavators and genuine CAT/Komatsu spare parts with EAC transit support.',
+    bio_fr:
+      'Exportateur direct de pelles hydrauliques inspectées (origine Japon/Europe) et pièces détachées d’origine CAT/Komatsu avec livraison porte-char dans toute la zone EAC.',
   },
 ];

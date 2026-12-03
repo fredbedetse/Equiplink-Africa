@@ -13,6 +13,13 @@ import {
 } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { buildListingWhatsAppUrl, formatListingPrice } from '../utils/whatsapp';
+import {
+  localizeCategory,
+  localizeCountry,
+  localizeHoursOrKm,
+  localizeListingTitle,
+  localizeSellerName,
+} from '../utils/localize';
 
 export default function EquipmentCard({ listing }) {
   const { language, displayCurrency, t } = useMarketplace();
@@ -25,6 +32,12 @@ export default function EquipmentCard({ listing }) {
     displayCurrency !== listing.currency
       ? formatListingPrice(listing, language, listing.currency)
       : null;
+
+  const localizedTitle = localizeListingTitle(listing, language);
+  const localizedCategory = localizeCategory(listing.category, language);
+  const localizedCountry = localizeCountry(listing.country, language);
+  const localizedHours = localizeHoursOrKm(listing.hours_or_km, language);
+  const localizedSeller = localizeSellerName(listing.seller_name, language);
 
   const typeBadge = () => {
     if (listing.listing_type === 'SALE') {
@@ -82,7 +95,7 @@ export default function EquipmentCard({ listing }) {
       >
         <img
           src={listing.main_image_url}
-          alt={listing.title}
+          alt={localizedTitle}
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
@@ -104,7 +117,7 @@ export default function EquipmentCard({ listing }) {
         <div className="absolute bottom-2.5 left-2.5 bg-slate-950/80 backdrop-blur-xs text-white text-xs font-medium px-2.5 py-1 rounded-md flex items-center gap-1">
           <MapPin className="w-3.5 h-3.5 text-amber-400" />
           <span>
-            {listing.city_region}, {listing.country}
+            {listing.city_region}, {localizedCountry}
           </span>
         </div>
       </Link>
@@ -114,31 +127,31 @@ export default function EquipmentCard({ listing }) {
         <div>
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider truncate">
-              {listing.category}
+              {localizedCategory}
             </span>
             {sellerBadge()}
           </div>
 
           <Link to={`/equipment/${listing.id}`}>
             <h3 className="text-base font-bold text-slate-900 group-hover:text-amber-600 transition line-clamp-2 leading-snug">
-              {listing.title}
+              {localizedTitle}
             </h3>
           </Link>
 
           {/* Quick Spec Pills */}
           <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-600">
-            {listing.year && (
+            {listing.year ? (
               <span className="inline-flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-md font-medium">
                 <Calendar className="w-3 h-3 text-slate-500" />
                 {listing.year}
               </span>
-            )}
-            {listing.hours_or_km && (
+            ) : null}
+            {localizedHours ? (
               <span className="inline-flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-md font-medium">
                 <Clock className="w-3 h-3 text-slate-500" />
-                {listing.hours_or_km}
+                {localizedHours}
               </span>
-            )}
+            ) : null}
             {listing.operator_included === 'Yes' && (
               <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-900 border border-amber-200 px-2 py-0.5 rounded-md font-semibold">
                 <UserCheck className="w-3 h-3 text-amber-600" />
@@ -180,7 +193,7 @@ export default function EquipmentCard({ listing }) {
             </a>
             <a
               href={`tel:${listing.phone_number}`}
-              aria-label={`Call ${listing.seller_name}`}
+              aria-label={`${t.callCta} ${localizedSeller}`}
               title={`${t.callCta}: ${listing.phone_number}`}
               className="col-span-1 inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-2.5 rounded-xl transition"
             >
