@@ -14,7 +14,7 @@ import { SUBSCRIPTION_PLANS } from '../data/countries';
 import { buildAdminWhatsAppUrl } from '../utils/whatsapp';
 
 const LOCAL_FX_HINTS = {
-  BI: { rate: 6350, symbol: 'BIF' },
+  BI: { rate: 6000, symbol: 'BIF' },
   RW: { rate: 1350, symbol: 'RWF' },
   UG: { rate: 3700, symbol: 'UGX' },
   KE: { rate: 130, symbol: 'KES' },
