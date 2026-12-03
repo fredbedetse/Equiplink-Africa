@@ -12,6 +12,13 @@ import {
 } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { EQUIPMENT_CATEGORIES } from '../data/categories';
+import {
+  localizeCategory,
+  localizeCondition,
+  localizeCountry,
+  localizeListingTitle,
+  localizeSellerName,
+} from '../utils/localize';
 import CategoryIcon from '../components/CategoryIcon';
 import EquipmentCard from '../components/EquipmentCard';
 
@@ -140,13 +147,18 @@ export default function BrowsePage() {
         const searchable = [
           item.id,
           item.title,
+          item.title_fr,
+          localizeListingTitle(item, 'fr'),
           item.category,
+          localizeCategory(item.category, 'fr'),
           item.brand,
           item.model,
           item.city_region,
           item.country,
+          localizeCountry(item.country, 'fr'),
           item.seller_name,
           item.description,
+          item.description_fr,
         ]
           .join(' ')
           .toLowerCase();
@@ -385,7 +397,7 @@ export default function BrowsePage() {
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              {selectedCategory ||
+              {(selectedCategory && localizeCategory(selectedCategory, language)) ||
                 (language === 'fr'
                   ? 'Catalogue Engins & Pièces BTP'
                   : 'Browse Construction Equipment')}
@@ -507,7 +519,8 @@ export default function BrowsePage() {
                     {language === 'fr' ? 'Flotte du Vendeur' : 'Showing Fleet From'}
                   </div>
                   <div className="font-extrabold text-slate-900 text-sm sm:text-base">
-                    {activeSeller.name} ({activeSeller.city}, {activeSeller.country})
+                    {localizeSellerName(activeSeller.name, language)} ({activeSeller.city},{' '}
+                    {localizeCountry(activeSeller.country, language)})
                   </div>
                 </div>
               </div>
@@ -536,7 +549,7 @@ export default function BrowsePage() {
               <div className="flex flex-wrap items-center gap-2">
                 {selectedCategory && (
                   <span className="inline-flex items-center gap-1 bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-1 rounded-full">
-                    {selectedCategory}
+                    {localizeCategory(selectedCategory, language)}
                     <button
                       type="button"
                       onClick={() => updateParam('category', '')}
@@ -573,7 +586,7 @@ export default function BrowsePage() {
                 )}
                 {selectedCondition && (
                   <span className="inline-flex items-center gap-1 bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-1 rounded-full">
-                    {selectedCondition}
+                    {localizeCondition(selectedCondition, language)}
                     <button
                       type="button"
                       onClick={() => updateParam('condition', '')}

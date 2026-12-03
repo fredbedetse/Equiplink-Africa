@@ -2,6 +2,12 @@
  * WhatsApp Click-to-Chat, Multi-Currency FX & Price Formatting Utilities
  */
 
+import {
+  localizeCountry,
+  localizeListingTitle,
+  localizeSellerName,
+} from './localize.js';
+
 const DEFAULT_ADMIN_WHATSAPP =
   import.meta.env?.VITE_ADMIN_WHATSAPP_NUMBER || '25765631220';
 
@@ -74,11 +80,14 @@ export function buildListingWhatsAppUrl(listing, lang = 'en', displayCurrency) {
     listing.whatsapp_number || DEFAULT_ADMIN_WHATSAPP
   );
   const priceLabel = formatListingPrice(listing, lang, displayCurrency);
+  const localizedTitle = localizeListingTitle(listing, lang);
+  const localizedSeller = localizeSellerName(listing.seller_name, lang);
+  const localizedCountry = localizeCountry(listing.country, lang);
 
   const message =
     lang === 'fr'
-      ? `Bonjour ${listing.seller_name}, j'ai vu votre annonce "${listing.title}" (Réf: ${listing.id} • ${priceLabel}) à ${listing.city_region}, ${listing.country} sur *EquipLink Africa*. Est-ce toujours disponible ?`
-      : `Hello ${listing.seller_name}, I saw your "${listing.title}" (Ref: ${listing.id} • ${priceLabel}) in ${listing.city_region}, ${listing.country} on *EquipLink Africa*. Is it currently available?`;
+      ? `Bonjour ${localizedSeller}, j'ai vu votre annonce "${localizedTitle}" (Réf: ${listing.id} • ${priceLabel}) à ${listing.city_region}, ${localizedCountry} sur *EquipLink Africa*. Est-ce toujours disponible ?`
+      : `Hello ${localizedSeller}, I saw your "${localizedTitle}" (Ref: ${listing.id} • ${priceLabel}) in ${listing.city_region}, ${localizedCountry} on *EquipLink Africa*. Is it currently available?`;
 
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }

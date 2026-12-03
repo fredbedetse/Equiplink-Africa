@@ -96,16 +96,27 @@ export default function SellEquipmentPage() {
 
   // Pre-filled WhatsApp summary so sellers can also send camera-roll photos in 1 tap
   const structuredWhatsAppSummary = buildAdminWhatsAppUrl(
-    `NEW EQUIPLINK LISTING SUBMISSION:\n` +
-      `• Machine: ${form.title || 'Equipment'}\n` +
-      `• Category: ${form.category}\n` +
-      `• Type: ${form.listing_type} (${form.price_amount || 'POA'} ${form.currency} ${form.price_unit})\n` +
-      `• Location: ${form.city_region}, ${form.country}\n` +
-      `• Brand/Model/Year: ${form.brand} ${form.model} (${form.year})\n` +
-      `• Hours/Km: ${form.hours_or_km || 'N/A'} | Operator: ${form.operator_included}\n` +
-      `• Seller: ${form.seller_name} (${form.whatsapp_number})\n` +
-      `• Plan: ${form.seller_tier}\n` +
-      `(Attaching machine photos below)`
+    language === 'fr'
+      ? `NOUVELLE ANNONCE EQUIPLINK AFRICA :\n` +
+        `• Machine : ${form.title || 'Équipement'}\n` +
+        `• Catégorie : ${form.category}\n` +
+        `• Type : ${form.listing_type} (${form.price_amount || 'Sur demande'} ${form.currency} ${form.price_unit})\n` +
+        `• Localisation : ${form.city_region}, ${form.country}\n` +
+        `• Marque/Modèle/Année : ${form.brand} ${form.model} (${form.year})\n` +
+        `• Heures/Km : ${form.hours_or_km || 'N/A'} | Opérateur : ${form.operator_included}\n` +
+        `• Vendeur : ${form.seller_name} (${form.whatsapp_number})\n` +
+        `• Plan : ${form.seller_tier}\n` +
+        `(J'envoie les photos de la machine ci-dessous)`
+      : `NEW EQUIPLINK LISTING SUBMISSION:\n` +
+        `• Machine: ${form.title || 'Equipment'}\n` +
+        `• Category: ${form.category}\n` +
+        `• Type: ${form.listing_type} (${form.price_amount || 'POA'} ${form.currency} ${form.price_unit})\n` +
+        `• Location: ${form.city_region}, ${form.country}\n` +
+        `• Brand/Model/Year: ${form.brand} ${form.model} (${form.year})\n` +
+        `• Hours/Km: ${form.hours_or_km || 'N/A'} | Operator: ${form.operator_included}\n` +
+        `• Seller: ${form.seller_name} (${form.whatsapp_number})\n` +
+        `• Plan: ${form.seller_tier}\n` +
+        `(Attaching machine photos below)`
   );
 
   const quickConciergeWhatsAppUrl = buildAdminWhatsAppUrl(
@@ -123,7 +134,9 @@ export default function SellEquipmentPage() {
           </div>
 
           <span className="inline-block text-xs font-extrabold uppercase tracking-wider bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full">
-            Status: PENDING VERIFICATION
+            {language === 'fr'
+              ? 'Statut : EN ATTENTE DE VÉRIFICATION'
+              : 'Status: PENDING VERIFICATION'}
           </span>
 
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-950">
@@ -237,7 +250,11 @@ export default function SellEquipmentPage() {
                 required
                 value={form.title}
                 onChange={(e) => handleChange('title', e.target.value)}
-                placeholder="e.g., CAT 320D Hydraulic Excavator (20 Ton) or Sinotruk HOWO Dump Truck"
+                placeholder={
+                  language === 'fr'
+                    ? 'ex: Pelle Hydraulique CAT 320D (20T) ou Chargeuse Komatsu'
+                    : 'e.g., CAT 320D Hydraulic Excavator (20 Ton) or Komatsu Wheel Loader'
+                }
                 className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
@@ -340,7 +357,7 @@ export default function SellEquipmentPage() {
                   type="text"
                   value={form.hours_or_km}
                   onChange={(e) => handleChange('hours_or_km', e.target.value)}
-                  placeholder="e.g., 4,200 hrs"
+                  placeholder={language === 'fr' ? 'ex: 4 200 h' : 'e.g., 4,200 hrs'}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm"
                 />
               </div>
@@ -356,10 +373,18 @@ export default function SellEquipmentPage() {
                   onChange={(e) => handleChange('condition', e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold"
                 >
-                  <option value="New">New</option>
-                  <option value="Used - Excellent">Used - Excellent</option>
-                  <option value="Used - Good">Used - Good</option>
-                  <option value="Refurbished">Refurbished</option>
+                  <option value="New">{language === 'fr' ? 'Neuf' : 'New'}</option>
+                  <option value="Used - Excellent">
+                    {language === 'fr'
+                      ? 'Occasion - Excellent état'
+                      : 'Used - Excellent'}
+                  </option>
+                  <option value="Used - Good">
+                    {language === 'fr' ? 'Occasion - Bon état' : 'Used - Good'}
+                  </option>
+                  <option value="Refurbished">
+                    {language === 'fr' ? 'Reconditionné' : 'Refurbished'}
+                  </option>
                 </select>
               </div>
 
@@ -484,11 +509,23 @@ export default function SellEquipmentPage() {
                   onChange={(e) => handleChange('price_unit', e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold"
                 >
-                  <option value="per_hour">Per Hour</option>
-                  <option value="per_day">Per Day</option>
-                  <option value="per_week">Per Week</option>
-                  <option value="per_month">Per Month</option>
-                  <option value="outright">Outright Sale Price</option>
+                  <option value="per_hour">
+                    {language === 'fr' ? 'Par Heure' : 'Per Hour'}
+                  </option>
+                  <option value="per_day">
+                    {language === 'fr' ? 'Par Jour' : 'Per Day'}
+                  </option>
+                  <option value="per_week">
+                    {language === 'fr' ? 'Par Semaine' : 'Per Week'}
+                  </option>
+                  <option value="per_month">
+                    {language === 'fr' ? 'Par Mois' : 'Per Month'}
+                  </option>
+                  <option value="outright">
+                    {language === 'fr'
+                      ? 'Prix de Vente Direct'
+                      : 'Outright Sale Price'}
+                  </option>
                 </select>
               </div>
             </div>
@@ -505,7 +542,7 @@ export default function SellEquipmentPage() {
                 >
                   {REAL_COUNTRIES.map((c) => (
                     <option key={c.code} value={c.name}>
-                      {c.flag} {c.name}
+                      {c.flag} {language === 'fr' ? c.nameFr : c.name}
                     </option>
                   ))}
                 </select>
@@ -543,7 +580,11 @@ export default function SellEquipmentPage() {
                 required
                 value={form.description}
                 onChange={(e) => handleChange('description', e.target.value)}
-                placeholder="Describe attachment/bucket size, maintenance status, fuel terms, and mobilization availability..."
+                placeholder={
+                  language === 'fr'
+                    ? 'Décrivez la taille du godet/équipements, état d’entretien, conditions de carburant et disponibilité...'
+                    : 'Describe attachment/bucket size, maintenance status, fuel terms, and mobilization availability...'
+                }
                 className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
@@ -599,10 +640,26 @@ export default function SellEquipmentPage() {
                   onChange={(e) => handleChange('seller_tier', e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold"
                 >
-                  <option value="FREE">Free Seller ($0 — up to 2 machines)</option>
-                  <option value="STARTER">Starter ($10/mo — Verified Badge)</option>
-                  <option value="PRO">Professional ($25/mo — Storefront + Boost)</option>
-                  <option value="ENTERPRISE">Enterprise Dealer ($49/mo — Unlimited)</option>
+                  <option value="FREE">
+                    {language === 'fr'
+                      ? 'Vendeur Gratuit (0$ — jusqu’à 2 machines)'
+                      : 'Free Seller ($0 — up to 2 machines)'}
+                  </option>
+                  <option value="STARTER">
+                    {language === 'fr'
+                      ? 'Starter (10$/mois — Badge Vérifié)'
+                      : 'Starter ($10/mo — Verified Badge)'}
+                  </option>
+                  <option value="PRO">
+                    {language === 'fr'
+                      ? 'Professionnel (25$/mois — Boutique + Boost)'
+                      : 'Professional ($25/mo — Storefront + Boost)'}
+                  </option>
+                  <option value="ENTERPRISE">
+                    {language === 'fr'
+                      ? 'Concessionnaire Entreprise (49$/mois — Illimité)'
+                      : 'Enterprise Dealer ($49/mo — Unlimited)'}
+                  </option>
                 </select>
               </div>
             </div>

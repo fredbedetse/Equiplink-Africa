@@ -17,6 +17,7 @@ import {
   formatCurrencyAmount,
   SUPPORTED_CURRENCIES,
 } from '../utils/whatsapp';
+import { localizePlanBadge } from '../utils/localize';
 
 export default function PricingPage() {
   const { displayCurrency, setDisplayCurrency, language } = useMarketplace();
@@ -145,7 +146,7 @@ export default function PricingPage() {
                           : 'bg-slate-100 text-slate-700'
                       }`}
                     >
-                      {plan.badge}
+                      {localizePlanBadge(plan.badge, language)}
                     </span>
                   )}
                 </div>
@@ -255,7 +256,13 @@ export default function PricingPage() {
                     : 'Featured Equipment Boost'}
                 </h3>
                 <span className="text-lg font-black text-amber-800">
-                  $7 / {language === 'fr' ? 'sem.' : 'week'}
+                  {displayCurrency === 'USD'
+                    ? '$7'
+                    : formatCurrencyAmount(
+                        convertAmount(7, 'USD', displayCurrency),
+                        displayCurrency
+                      )}{' '}
+                  / {language === 'fr' ? 'sem.' : 'week'}
                 </span>
               </div>
               <p className="text-sm text-slate-700 mt-2 leading-relaxed">
@@ -267,7 +274,9 @@ export default function PricingPage() {
 
             <a
               href={buildAdminWhatsAppUrl(
-                'Hello EquipLink Africa, I want to boost a listing with Featured Equipment Advertising ($7/week).'
+                language === 'fr'
+                  ? 'Bonjour EquipLink Africa, je souhaite booster une machine « En Vedette » (7$/semaine).'
+                  : 'Hello EquipLink Africa, I want to boost a listing with Featured Equipment Advertising ($7/week).'
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -292,7 +301,13 @@ export default function PricingPage() {
                     : 'Dealer & Spare Parts Banner Ad'}
                 </h3>
                 <span className="text-lg font-black text-slate-900">
-                  $35 / {language === 'fr' ? 'mois' : 'mo'}
+                  {displayCurrency === 'USD'
+                    ? '$35'
+                    : formatCurrencyAmount(
+                        convertAmount(35, 'USD', displayCurrency),
+                        displayCurrency
+                      )}{' '}
+                  / {language === 'fr' ? 'mois' : 'mo'}
                 </span>
               </div>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
@@ -304,7 +319,9 @@ export default function PricingPage() {
 
             <a
               href={buildAdminWhatsAppUrl(
-                'Hello EquipLink Africa, I want to book a Dealer Banner Advertisement ($35/month).'
+                language === 'fr'
+                  ? 'Bonjour EquipLink Africa, je souhaite réserver une Bannière Publicitaire Concessionnaire (35$/mois).'
+                  : 'Hello EquipLink Africa, I want to book a Dealer Banner Advertisement ($35/month).'
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -357,11 +374,15 @@ export default function PricingPage() {
                 <span className="font-bold">Lumicash • Ecocash • BANCOBU / CRDB</span>
               </div>
               <div className="flex items-center justify-between py-1.5 border-b border-slate-800">
-                <span>🇷🇼 Rwanda & 🇺🇬 Uganda</span>
+                <span>
+                  🇷🇼 Rwanda & 🇺🇬 {language === 'fr' ? 'Ouganda' : 'Uganda'}
+                </span>
                 <span className="font-bold">MTN MoMo • Airtel Money • KCB</span>
               </div>
               <div className="flex items-center justify-between py-1.5">
-                <span>🇰🇪 Kenya & 🇹🇿 Tanzania</span>
+                <span>
+                  🇰🇪 Kenya & 🇹🇿 {language === 'fr' ? 'Tanzanie' : 'Tanzania'}
+                </span>
                 <span className="font-bold">M-Pesa • Tigo Pesa • Equity / KCB</span>
               </div>
             </div>

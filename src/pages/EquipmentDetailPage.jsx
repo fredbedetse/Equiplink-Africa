@@ -28,6 +28,17 @@ import {
   buildListingWhatsAppUrl,
   formatListingPrice,
 } from '../utils/whatsapp';
+import {
+  localizeAvailability,
+  localizeCategory,
+  localizeCondition,
+  localizeCountry,
+  localizeHoursOrKm,
+  localizeListingDescription,
+  localizeListingTitle,
+  localizeSellerBio,
+  localizeSellerName,
+} from '../utils/localize';
 import EquipmentCard from '../components/EquipmentCard';
 
 export default function EquipmentDetailPage() {
@@ -84,12 +95,18 @@ export default function EquipmentDetailPage() {
       ? formatListingPrice(listing, language, listing.currency)
       : null;
 
+  const localizedTitle = localizeListingTitle(listing, language);
+  const localizedDesc = localizeListingDescription(listing, language);
+  const localizedCat = localizeCategory(listing.category, language);
+  const localizedCountry = localizeCountry(listing.country, language);
+  const localizedSeller = localizeSellerName(listing.seller_name, language);
+
   const sellerProfile = sellers.find((s) => s.seller_id === listing.seller_id);
 
   const reportUrl = buildAdminWhatsAppUrl(
     language === 'fr'
-      ? `Signalement Sécurité EquipLink : Je souhaite signaler un problème concernant l'annonce Réf ${listing.id} (${listing.title}).`
-      : `EquipLink Safety Report: I would like to report an issue with listing Ref ${listing.id} (${listing.title}).`
+      ? `Signalement Sécurité EquipLink : Je souhaite signaler un problème concernant l'annonce Réf ${listing.id} (${localizedTitle}).`
+      : `EquipLink Safety Report: I would like to report an issue with listing Ref ${listing.id} (${localizedTitle}).`
   );
 
   // Similar equipment (same category first, else same country, excluding current)
@@ -106,8 +123,8 @@ export default function EquipmentDetailPage() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${listing.title} | EquipLink Africa`,
-          text: `${listing.title} (${priceDisplay}) in ${listing.city_region}, ${listing.country}`,
+          title: `${localizedTitle} | EquipLink Africa`,
+          text: `${localizedTitle} (${priceDisplay}) — ${listing.city_region}, ${localizedCountry}`,
           url: shareUrl,
         });
         return;
@@ -147,12 +164,12 @@ export default function EquipmentDetailPage() {
     },
     {
       label: language === 'fr' ? 'Heures / Km' : 'Hours / Mileage',
-      value: listing.hours_or_km || '—',
+      value: localizeHoursOrKm(listing.hours_or_km, language) || '—',
       icon: Clock,
     },
     {
       label: language === 'fr' ? 'État' : 'Condition',
-      value: listing.condition || '—',
+      value: localizeCondition(listing.condition, language) || '—',
       icon: CheckCircle2,
     },
     {
@@ -167,7 +184,7 @@ export default function EquipmentDetailPage() {
     },
     {
       label: language === 'fr' ? 'Localisation' : 'Yard Location',
-      value: `${listing.city_region}, ${listing.country}`,
+      value: `${listing.city_region}, ${localizedCountry}`,
       icon: MapPin,
     },
   ];
@@ -190,7 +207,7 @@ export default function EquipmentDetailPage() {
               to={`/equipment?category=${encodeURIComponent(listing.category)}`}
               className="hover:text-amber-600 font-medium truncate"
             >
-              {listing.category}
+              {localizedCat}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />
             <span className="text-slate-900 font-bold hidden sm:inline">
@@ -230,7 +247,7 @@ export default function EquipmentDetailPage() {
               <div className="relative aspect-[4/3] bg-slate-900">
                 <img
                   src={gallery[safeIdx]}
-                  alt={`${listing.title} - photo ${safeIdx + 1}`}
+                  alt={`${localizedTitle} - photo ${safeIdx + 1}`}
                   className="w-full h-full object-cover"
                 />
 
@@ -342,7 +359,7 @@ export default function EquipmentDetailPage() {
                   : 'Equipment Details & Mobilization Terms'}
               </h2>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">
-                {listing.description}
+                {localizedDesc}
               </p>
             </div>
 
@@ -423,21 +440,21 @@ export default function EquipmentDetailPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    {listing.availability || 'Available Now'}
+                    {localizeAvailability(listing.availability, language)}
                   </span>
                   <span className="text-xs font-bold text-slate-400">
-                    Ref: {listing.id}
+                    {language === 'fr' ? 'Réf :' : 'Ref:'} {listing.id}
                   </span>
                 </div>
 
                 <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
-                  {listing.title}
+                  {localizedTitle}
                 </h1>
 
                 <div className="flex items-center gap-1.5 text-sm text-slate-600 mt-2">
                   <MapPin className="w-4 h-4 text-amber-500 shrink-0" />
                   <span className="font-medium">
-                    {listing.city_region}, {listing.country}
+                    {listing.city_region}, {localizedCountry}
                   </span>
                 </div>
               </div>
@@ -542,7 +559,7 @@ export default function EquipmentDetailPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <h2 className="font-extrabold text-slate-900 text-base">
-                      {listing.seller_name}
+                      {localizedSeller}
                     </h2>
                   </div>
 
@@ -564,7 +581,9 @@ export default function EquipmentDetailPage() {
                     )}
                     {sellerProfile?.verified_nif && (
                       <span className="text-xs font-semibold text-slate-500">
-                        • NIF / RC Verified
+                        {language === 'fr'
+                          ? '• NIF / RC Vérifié'
+                          : '• NIF / RC Verified'}
                       </span>
                     )}
                   </div>
@@ -580,7 +599,7 @@ export default function EquipmentDetailPage() {
                     </div>
                   )}
                   <p className="text-xs text-slate-500 leading-relaxed pt-1">
-                    {sellerProfile.bio}
+                    {localizeSellerBio(sellerProfile, language)}
                   </p>
                 </div>
               )}
