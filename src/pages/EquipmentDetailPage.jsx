@@ -77,7 +77,10 @@ export default function EquipmentDetailPage() {
   const whatsappUrl = buildListingWhatsAppUrl(listing, language, displayCurrency);
   const priceDisplay = formatListingPrice(listing, language, displayCurrency);
   const originalPriceDisplay =
-    displayCurrency && listing.currency && displayCurrency !== listing.currency
+    Number(listing.price_amount) > 0 &&
+    displayCurrency &&
+    listing.currency &&
+    displayCurrency !== listing.currency
       ? formatListingPrice(listing, language, listing.currency)
       : null;
 
