@@ -21,6 +21,7 @@ import {
   CheckCircle2,
   Sparkles,
   Wrench,
+  Trash2,
 } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import {
@@ -107,6 +108,12 @@ export default function EquipmentDetailPage() {
     language === 'fr'
       ? `Signalement Sécurité EquipLink : Je souhaite signaler un problème concernant l'annonce Réf ${listing.id} (${localizedTitle}).`
       : `EquipLink Safety Report: I would like to report an issue with listing Ref ${listing.id} (${localizedTitle}).`
+  );
+
+  const ownerDeleteUrl = buildAdminWhatsAppUrl(
+    language === 'fr'
+      ? `Demande Propriétaire EquipLink : Je suis le propriétaire vérifié de l'annonce Réf ${listing.id} (${localizedTitle}). Merci de SUPPRIMER / RETIRER cette annonce (message envoyé depuis mon numéro WhatsApp vendeur enregistré).`
+      : `EquipLink Owner Request: I am the verified owner of listing Ref ${listing.id} (${localizedTitle}). Please permanently DELETE / REMOVE this listing (sent from my registered seller WhatsApp number).`
   );
 
   // Similar equipment (same category first, else same country, excluding current)
@@ -616,6 +623,28 @@ export default function EquipmentDetailPage() {
                   ? 'Ouvrir la boutique de ce vendeur →'
                   : 'Open Seller Fleet Storefront →'}
               </Link>
+
+              {/* Verified Owner Removal / Status Update Control */}
+              <div className="pt-3 border-t border-slate-100 flex flex-col gap-1">
+                <a
+                  href={ownerDeleteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-slate-500 hover:text-red-600 py-1.5 transition"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>
+                    {language === 'fr'
+                      ? 'Propriétaire ? Marquer loué/vendu ou supprimer l’annonce'
+                      : 'Are you the owner? Mark rented/sold or delete listing'}
+                  </span>
+                </a>
+                <p className="text-[11px] text-center text-slate-400">
+                  {language === 'fr'
+                    ? 'Vérifié via le numéro WhatsApp enregistré de l’annonce.'
+                    : 'Verified via the WhatsApp number registered on this listing.'}
+                </p>
+              </div>
             </div>
           </div>
         </div>

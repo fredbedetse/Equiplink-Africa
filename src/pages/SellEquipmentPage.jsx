@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Sparkles,
   Send,
+  Trash2,
 } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { EQUIPMENT_CATEGORIES } from '../data/categories';
@@ -825,6 +826,39 @@ export default function SellEquipmentPage() {
                 </span>
               </Link>
             </div>
+          </div>
+
+          {/* Manage or Delete Existing Listing Card */}
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 space-y-2.5">
+            <div className="flex items-center gap-2 text-slate-900 font-extrabold text-xs sm:text-sm">
+              <Trash2 className="w-4 h-4 text-slate-500" />
+              <span>
+                {language === 'fr'
+                  ? 'Modifier ou Supprimer une Annonce Existante ?'
+                  : 'Need to Edit or Delete an Existing Listing?'}
+              </span>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              {language === 'fr'
+                ? 'Envoyez-nous la référence de votre machine depuis le numéro WhatsApp enregistré lors de la publication pour la modifier ou la supprimer définitivement.'
+                : 'Message us from the WhatsApp number registered on your listing with the Reference ID to update pricing, mark rented/sold, or permanently delete it.'}
+            </p>
+            <a
+              href={buildAdminWhatsAppUrl(
+                language === 'fr'
+                  ? 'Bonjour Admin EquipLink, je souhaite modifier ou supprimer définitivement mon annonce existante (Réf : EQ-...) :'
+                  : 'Hello EquipLink Admin, I would like to edit or permanently delete my existing listing (Ref: EQ-...):'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800 hover:text-red-600 underline"
+            >
+              <span>
+                {language === 'fr'
+                  ? 'Demander une suppression sur WhatsApp →'
+                  : 'Request Listing Deletion via WhatsApp →'}
+              </span>
+            </a>
           </div>
         </aside>
       </div>
