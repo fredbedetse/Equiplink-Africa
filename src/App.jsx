@@ -10,6 +10,7 @@ import EquipmentDetailPage from './pages/EquipmentDetailPage';
 import DealersPage from './pages/DealersPage';
 import PricingPage from './pages/PricingPage';
 import SellEquipmentPage from './pages/SellEquipmentPage';
+import SafetyPage, { NotFoundPage } from './pages/SafetyPage';
 
 export default function App() {
   return (
@@ -27,6 +28,8 @@ export default function App() {
               <Route path="/dealers/:slug" element={<DealersPage />} />
               <Route path="/pricing" element={<PricingPage />} />
               <Route path="/sell" element={<SellEquipmentPage />} />
+              <Route path="/safety" element={<SafetyPage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
           <Footer />

@@ -21,7 +21,13 @@ export default function Footer() {
           <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
           <p>
             <strong className="text-amber-400">{t.safetyNoticeTitle}</strong>{' '}
-            {t.safetyNoticeText}
+            {t.safetyNoticeText}{' '}
+            <Link
+              to="/safety"
+              className="font-bold text-amber-300 underline hover:text-white ml-1"
+            >
+              {language === 'fr' ? 'Guide de sécurité →' : 'Read Safety Guide →'}
+            </Link>
           </p>
         </div>
       </div>
@@ -104,6 +110,13 @@ export default function Footer() {
             <li>
               <Link to="/equipment" className="hover:text-amber-400 transition">
                 {language === 'fr' ? 'Parcourir Tout le Parc' : 'Browse All Machinery'}
+              </Link>
+            </li>
+            <li>
+              <Link to="/safety" className="hover:text-amber-400 transition">
+                {language === 'fr'
+                  ? 'Sécurité & Inspection Engins'
+                  : 'Inspection & Anti-Fraud Guide'}
               </Link>
             </li>
           </ul>

@@ -10,9 +10,9 @@
  * 3. Your React components never need to change when switching from sample data to live Google Sheets.
  */
 
-import { MOCK_LISTINGS } from '../data/mockListings';
-import { MOCK_SELLERS } from '../data/mockSellers';
-import { EQUIPMENT_CATEGORIES } from '../data/categories';
+import { MOCK_LISTINGS } from '../data/mockListings.js';
+import { MOCK_SELLERS } from '../data/mockSellers.js';
+import { EQUIPMENT_CATEGORIES } from '../data/categories.js';
 
 const CACHE_KEY_LISTINGS = 'equiplink_listings_cache_v1';
 const CACHE_KEY_SELLERS = 'equiplink_sellers_cache_v1';
