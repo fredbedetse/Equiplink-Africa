@@ -3,7 +3,7 @@
  */
 
 const DEFAULT_ADMIN_WHATSAPP =
-  import.meta.env.VITE_ADMIN_WHATSAPP_NUMBER || '25765631220';
+  import.meta.env?.VITE_ADMIN_WHATSAPP_NUMBER || '25765631220';
 
 export const FX_RATES_PER_USD = {
   USD: 1,
