@@ -5,7 +5,7 @@
  */
 
 const DEFAULT_ADMIN_WHATSAPP =
-  import.meta.env.VITE_ADMIN_WHATSAPP_NUMBER || '25779000111';
+  import.meta.env.VITE_ADMIN_WHATSAPP_NUMBER || '25765631220';
 
 /**
  * Strips '+' and spaces so wa.me receives a clean international digits string

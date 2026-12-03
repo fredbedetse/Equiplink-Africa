@@ -88,7 +88,7 @@ This guide walks you step-by-step through managing **EquipLink Africa** without 
 1. Create a free account at [vercel.com](https://vercel.com) using **Continue with GitHub**.
 2. Click **Add New → Project** and import **`fredbedetse/Equiplink-Africa`**.
 3. Open **Environment Variables** and add:
-   - `VITE_ADMIN_WHATSAPP_NUMBER` = *your WhatsApp Business number in digits, e.g.* `25779000111`
+   - `VITE_ADMIN_WHATSAPP_NUMBER` = `25765631220` *(already pre-configured in code as your default!)*
    - `VITE_GOOGLE_SHEETS_LISTINGS_CSV_URL` = *your published Listings CSV link*
    - `VITE_GOOGLE_SHEETS_SELLERS_CSV_URL` = *your published Sellers CSV link*
    - `VITE_GOOGLE_APPS_SCRIPT_SUBMISSION_URL` = *your deployed Apps Script Web App URL*
