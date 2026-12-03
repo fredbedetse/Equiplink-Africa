@@ -4,6 +4,21 @@
 
 export const MOCK_SELLERS = [
   {
+    seller_id: 'SEL-BDI-00',
+    name: 'EquipLink Verified Fleet — Burundi',
+    slug: 'equiplink-verified-fleet-burundi',
+    plan_tier: 'ENTERPRISE',
+    country: 'Burundi',
+    city: 'Bujumbura',
+    address: 'Bujumbura & National Deployment, Burundi',
+    whatsapp_number: '25765631220',
+    phone_number: '+25765631220',
+    verified_nif: true,
+    member_since: '2026',
+    subscription_end_date: '2027-12-31',
+    bio: 'Direct owner-operated heavy construction equipment available for immediate site mobilization across Burundi with experienced operators.',
+  },
+  {
     seller_id: 'SEL-BDI-01',
     name: 'Grands Lacs Heavy Machinery SARL',
     slug: 'grands-lacs-heavy-machinery',
