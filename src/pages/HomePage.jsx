@@ -358,9 +358,30 @@ export default function HomePage() {
             ))}
           </div>
         )}
+        {/* Contractor Reverse-Lead Strip */}
+        <div className="mt-8 bg-amber-50 border border-amber-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 className="font-extrabold text-slate-950 text-base sm:text-lg">
+              {language === 'fr'
+                ? 'Vous cherchez un engin précis ou plusieurs camions pour un chantier ?'
+                : 'Need a specific machine or multi-truck fleet for an upcoming project?'}
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-700 mt-0.5">
+              {language === 'fr'
+                ? 'Envoyez votre besoin en 60 secondes — notre bureau de sourcing mobilise des propriétaires vérifiés.'
+                : 'Post your requirement in 60 seconds — our sourcing desk connects you with verified owners.'}
+            </p>
+          </div>
+          <Link
+            to="/request"
+            className="bg-slate-950 hover:bg-slate-800 text-amber-400 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shrink-0 transition"
+          >
+            {language === 'fr'
+              ? 'Demander un Engin →'
+              : 'Request Machinery →'}
+          </Link>
+        </div>
       </section>
-
-      {/* 5. OFFICIAL DEALERS STRIP */}
       <section className="bg-white border-y border-slate-200 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">

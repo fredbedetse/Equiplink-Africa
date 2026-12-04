@@ -198,6 +198,25 @@ export default function SafetyPage() {
           </Link>
         </div>
       </div>
+
+      {/* Terms of Use & Platform Liability Disclaimer */}
+      <div className="bg-slate-100 border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+          {language === 'fr'
+            ? 'Conditions d’Utilisation & Clause de Non-Responsabilité'
+            : 'Terms of Use & Marketplace Liability Disclaimer'}
+        </h2>
+        <p>
+          {language === 'fr'
+            ? 'EquipLink Africa agit exclusivement en tant que plateforme de publication d’annonces et de mise en relation entre propriétaires d’équipements, concessionnaires et entrepreneurs BTP en Afrique de l’Est. Sauf contrat écrit distinct signé directement par EquipLink Africa, la plateforme n’est partie à aucun contrat de location, de vente, de transport ou de paiement conclu entre utilisateurs.'
+            : 'EquipLink Africa operates strictly as an online advertising and connection marketplace linking equipment owners, dealers, and contractors across East Africa. Unless explicitly stated in a separate written contract signed directly by EquipLink Africa, the platform is not a party to any rental, sale, transport, or payment transaction between users.'}
+        </p>
+        <p>
+          {language === 'fr'
+            ? 'Il appartient exclusivement au locataire ou à l’acheteur d’inspecter physiquement l’état mécanique de la machine, de vérifier les documents de propriété/dédouanement (OBR, RRA, URA, KRA, TRA), les assurances, l’habilitation de l’opérateur et de signer un contrat écrit avant tout règlement financier.'
+            : 'Renters and buyers are solely responsible for conducting physical mechanical inspections, verifying ownership and customs clearance documents (OBR, RRA, URA, KRA, TRA), confirming insurance and operator licensing, and executing a written agreement prior to making any payment.'}
+        </p>
+      </div>
     </div>
   );
 }

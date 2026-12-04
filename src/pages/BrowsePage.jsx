@@ -643,7 +643,7 @@ export default function BrowsePage() {
             </div>
           )}
 
-          {/* Bottom Seller CTA */}
+          {/* Bottom Sourcing & Seller CTA */}
           <div className="bg-slate-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-8">
             <div>
               <h3 className="font-extrabold text-base sm:text-lg">
@@ -653,16 +653,24 @@ export default function BrowsePage() {
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
                 {language === 'fr'
-                  ? 'Ou publiez votre propre machine gratuitement en 2 minutes.'
-                  : 'Have idle machinery? List up to 2 machines free on EquipLink Africa.'}
+                  ? 'Envoyez une demande de sourcing gratuite ou publiez votre propre machine.'
+                  : 'Submit a free contractor sourcing request, or list your own idle machine free.'}
               </p>
             </div>
-            <Link
-              to="/sell"
-              className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shrink-0 transition"
-            >
-              {t.navListFree}
-            </Link>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <Link
+                to="/request"
+                className="bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl transition"
+              >
+                {t.navRequest}
+              </Link>
+              <Link
+                to="/sell"
+                className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl transition"
+              >
+                {t.navListFree}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

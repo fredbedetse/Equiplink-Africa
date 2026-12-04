@@ -170,6 +170,9 @@ export default function Navbar() {
           <NavLink to="/dealers" className={navLinkClass}>
             {t.navDealers}
           </NavLink>
+          <NavLink to="/request" className={navLinkClass}>
+            {t.navRequest}
+          </NavLink>
           <NavLink to="/pricing" className={navLinkClass}>
             {t.navPricing}
           </NavLink>
@@ -240,6 +243,13 @@ export default function Navbar() {
             className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-100 hover:bg-slate-800"
           >
             {t.navDealers}
+          </NavLink>
+          <NavLink
+            to="/request"
+            onClick={() => setMobileOpen(false)}
+            className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-100 hover:bg-slate-800"
+          >
+            {t.navRequest}
           </NavLink>
           <NavLink
             to="/pricing"
