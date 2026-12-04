@@ -13,7 +13,7 @@ Built for launching in **Burundi** (Bujumbura, Gitega, Ngozi, Rumonge, Muyinga) 
 - **Google Sheets Serverless Backend:** Zero SQL maintenance—manage listings, verified dealers, and subscription expiry dates right from Google Sheets (`google-sheets-templates/`).
 - **Lightweight frontend:** A production build is optimized for mobile networks; check the build output for current bundle sizes.
 
-> **Before launch:** The built-in dataset and CSV templates contain demonstration listings and sellers alongside the owner's Komatsu listing. Replace or remove the examples and verify seller claims before presenting the site as a live marketplace. Google Sheets and the submission webhook require separate setup; see the admin guide. If a configured live feed is unavailable, the site shows a warning instead of silently substituting sample data.
+> **Before launch:** The built-in dataset and CSV templates contain the owner's Komatsu listing. Verify its details before launch; existing Google Sheets must be updated separately. Google Sheets and the submission webhook require separate setup; see the admin guide. If a configured live feed is unavailable, the site shows a warning instead of silently substituting sample data.
 
 ---
 

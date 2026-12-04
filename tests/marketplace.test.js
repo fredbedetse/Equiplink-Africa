@@ -99,3 +99,14 @@ test('small converted prices and complete international contact numbers are pres
   assert.equal(isValidContactNumber('+257 65 63 12 20'), true);
   assert.equal(isValidContactNumber('abcdefgh'), false);
 });
+
+test('launch data contains only the real Komatsu and its unverified seller profile', () => {
+  assert.deepEqual(MOCK_LISTINGS.map((listing) => listing.id), ['EQ-BDI-000']);
+  assert.deepEqual(MOCK_SELLERS.map((seller) => seller.seller_id), ['SEL-BDI-00']);
+  assert.equal(MOCK_LISTINGS[0].seller_id, MOCK_SELLERS[0].seller_id);
+  assert.equal(MOCK_SELLERS[0].verified_nif, false);
+  assert.equal(MOCK_SELLERS[0].plan_tier, 'FREE');
+  assert.equal(MOCK_LISTINGS[0].seller_tier, 'FREE');
+  assert.equal(MOCK_LISTINGS[0].whatsapp_number, '25765631220');
+  assert.equal(MOCK_LISTINGS[0].main_image_url, '/images/equipment/komatsu-wheel-loader-bdi.jpg');
+});

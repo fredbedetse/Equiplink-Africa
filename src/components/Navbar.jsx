@@ -41,8 +41,8 @@ export default function Navbar() {
             <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
             <span>
               {language === 'fr'
-                ? 'Zéro commission acheteur • Contact WhatsApp direct vérifié'
-                : 'Zero buyer commission • Direct verified WhatsApp contact'}
+                ? 'Zéro commission acheteur • Contact WhatsApp direct'
+                : 'Zero buyer commission • Direct WhatsApp contact'}
             </span>
           </div>
 

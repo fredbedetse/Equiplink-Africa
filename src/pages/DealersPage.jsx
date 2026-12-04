@@ -27,7 +27,7 @@ function TierBadge({ tier, language }) {
     return (
       <span className="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300">
         <Award className="w-3.5 h-3.5 text-amber-600" />
-        {language === 'fr' ? 'Concessionnaire Officiel' : 'Official Dealer'}
+        {language === 'fr' ? 'Plan Enterprise' : 'Enterprise Plan'}
       </span>
     );
   }
@@ -43,7 +43,7 @@ function TierBadge({ tier, language }) {
     return (
       <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">
         <BadgeCheck className="w-3.5 h-3.5 text-emerald-600" />
-        {language === 'fr' ? 'Vendeur Vérifié' : 'Verified Seller'}
+        {language === 'fr' ? 'Plan Starter' : 'Starter Plan'}
       </span>
     );
   }
@@ -94,7 +94,7 @@ export default function DealersPage() {
             <span>
               {language === 'fr'
                 ? 'Retour aux concessionnaires'
-                : 'Back to Verified Dealers'}
+                : 'Back to Sellers'}
             </span>
           </Link>
         </div>
@@ -108,8 +108,8 @@ export default function DealersPage() {
       selectedDealer.whatsapp_number
     )}?text=${encodeURIComponent(
       language === 'fr'
-        ? `Bonjour ${selectedDealer.name}, j'ai consulté votre vitrine officielle sur EquipLink Africa et je souhaite me renseigner sur votre flotte.`
-        : `Hello ${selectedDealer.name}, I visited your official storefront on EquipLink Africa and would like to inquire about your equipment fleet.`
+        ? `Bonjour ${selectedDealer.name}, j'ai consulté votre vitrine sur EquipLink Africa et je souhaite me renseigner sur votre flotte.`
+        : `Hello ${selectedDealer.name}, I visited your storefront on EquipLink Africa and would like to inquire about your equipment fleet.`
     )}`;
 
     return (
@@ -121,8 +121,8 @@ export default function DealersPage() {
           <ArrowLeft className="w-4 h-4" />
           <span>
             {language === 'fr'
-              ? 'Tous les concessionnaires vérifiés'
-              : 'All Verified Dealers'}
+              ? 'Tous les vendeurs'
+              : 'All Sellers'}
           </span>
         </Link>
 
@@ -153,10 +153,7 @@ export default function DealersPage() {
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="w-4 h-4 text-amber-400" />
                     {selectedDealer.address ||
-                      `${selectedDealer.city}, ${localizeCountry(
-                        selectedDealer.country,
-                        language
-                      )}`}
+                      [selectedDealer.city, localizeCountry(selectedDealer.country, language)].filter(Boolean).join(', ')}
                   </span>
                   <span>
                     •{' '}
@@ -245,19 +242,19 @@ export default function DealersPage() {
             <ShieldCheck className="w-4 h-4" />
             <span>
               {language === 'fr'
-                ? 'Réseau Partenaires Vérifiés'
-                : 'Verified Fleet & Dealer Network'}
+                ? 'Annuaire des partenaires'
+                : 'Equipment Seller Directory'}
             </span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
             {language === 'fr'
               ? 'Concessionnaires, Loueurs & Propriétaires de Flottes'
-              : 'Verified Equipment Dealers & Fleet Operators'}
+              : 'Equipment Dealers & Fleet Operators'}
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
             {language === 'fr'
-              ? 'Travaillez en direct avec des concessionnaires d’engins, carrières et sociétés de transport vérifiés au Burundi et en Afrique de l’Est.'
-              : 'Connect directly with inspected machinery dealerships, quarry operators, and heavy transport fleets in Burundi and across East Africa.'}
+              ? 'Contactez les vendeurs et propriétaires répertoriés sur EquipLink Africa.'
+              : 'Contact equipment sellers and owners listed on EquipLink Africa.'}
           </p>
         </div>
 
@@ -266,9 +263,9 @@ export default function DealersPage() {
           <div className="flex flex-wrap items-center gap-2">
             {[
               { id: 'ALL', label: language === 'fr' ? 'Tous les Partenaires' : 'All Partners' },
-              { id: 'ENTERPRISE', label: language === 'fr' ? 'Concessionnaires Officiels' : 'Official Dealers' },
+              { id: 'ENTERPRISE', label: language === 'fr' ? 'Plan Enterprise' : 'Enterprise Plan' },
               { id: 'PRO', label: language === 'fr' ? 'Flottes Pro' : 'Pro Fleets' },
-              { id: 'STARTER', label: language === 'fr' ? 'Vendeurs Vérifiés' : 'Verified Sellers' },
+              { id: 'STARTER', label: language === 'fr' ? 'Plan Starter' : 'Starter Plan' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -355,7 +352,7 @@ export default function DealersPage() {
                         <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-0.5">
                           <MapPin className="w-3.5 h-3.5 text-amber-500" />
                           <span>
-                            {seller.city}, {localizeCountry(seller.country, language)}
+                            {[seller.city, localizeCountry(seller.country, language)].filter(Boolean).join(', ')}
                           </span>
                         </div>
                       </div>
@@ -424,13 +421,13 @@ export default function DealersPage() {
         <div className="max-w-2xl">
           <h2 className="text-xl sm:text-2xl font-extrabold text-slate-950">
             {language === 'fr'
-              ? 'Obtenez Votre Vitrine Concessionnaire Vérifié sur EquipLink Africa'
-              : 'Get Your Official Dealer Storefront on EquipLink Africa'}
+              ? 'Obtenez votre vitrine sur EquipLink Africa'
+              : 'Get Your Dealer Storefront on EquipLink Africa'}
           </h2>
           <p className="text-sm text-slate-700 mt-1.5">
             {language === 'fr'
-              ? 'Présentez toute votre flotte d’engins, camions ou pièces détachées avec le badge Vérifié dès 25$/mois.'
-              : 'Showcase your entire machinery fleet or spare parts warehouse with a Verified Badge starting from $25/month.'}
+              ? 'Présentez vos engins, camions ou pièces détachées avec les plans vendeurs.'
+              : 'Showcase your equipment and spare parts with a seller plan.'}
           </p>
         </div>
         <Link

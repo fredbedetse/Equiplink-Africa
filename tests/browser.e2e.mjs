@@ -12,12 +12,12 @@ try {
   const context=await browser.newContext({viewport,locale:'en-US'});const page=await context.newPage();
   page.on('pageerror',error=>errors.push(`${name}: ${error.message}`));
   page.on('response',res=>{if(res.url().startsWith(root) && res.status()>=400)errors.push(`${name}: ${res.status()} ${res.url()}`)});
-  for(const [path,title] of [['/','Rent or Buy'],['/equipment','Browse Construction'],['/equipment/EQ-BDI-000','Komatsu Heavy-Duty'],['/equipment/unknown','Equipment Listing Not Found'],['/dealers','Verified Equipment'],['/dealers/equiplink-verified-fleet-burundi','EquipLink Verified Fleet'],['/request','Need Specific'],['/pricing','Simple Plans'],['/sell','List Your'],['/safety','How to'],['/terms','How to'],['/unknown','Page Not Found']]) {
-   await page.goto(root+path);await page.getByRole('heading',{level:1}).waitFor();if(path==='/equipment/EQ-BDI-000') await page.getByRole('heading',{level:1,name:/Komatsu Heavy-Duty/}).waitFor();
+  for(const [path,title] of [['/','Rent or Buy'],['/equipment','Browse Construction'],['/equipment/EQ-BDI-000','Komatsu Wheel Loader'],['/equipment/unknown','Equipment Listing Not Found'],['/dealers','Equipment Dealers'],['/dealers/equiplink-africa-burundi','EquipLink Africa'],['/request','Need Specific'],['/pricing','Simple Plans'],['/sell','List Your'],['/safety','How to'],['/terms','How to'],['/unknown','Page Not Found']]) {
+   await page.goto(root+path);await page.getByRole('heading',{level:1}).waitFor();if(path==='/equipment/EQ-BDI-000') await page.getByRole('heading',{level:1,name:/Komatsu Wheel Loader/}).waitFor();
    assert.ok((await page.locator('h1').first().textContent()).includes(title),`${name} ${path}`);
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false,`horizontal overflow ${name} ${path}`);
   }
-  await page.goto(root+'/equipment/EQ-BDI-000');await page.getByRole('heading',{name:/Komatsu Heavy-Duty/}).waitFor();
+  await page.goto(root+'/equipment/EQ-BDI-000');await page.getByRole('heading',{name:/Komatsu Wheel Loader/}).waitFor();
   const wa=page.locator('a[href^="https://wa.me/25765631220"]');assert.ok(await wa.count());assert.ok(decodeURIComponent(await wa.first().getAttribute('href')).includes('EQ-BDI-000'));
   assert.ok(await page.locator('a[href^="tel:"]').count());
   if(name==='desktop') {
@@ -32,20 +32,20 @@ try {
      const loaded = await page.locator('img').evaluateAll(imgs => imgs.some(img => img.src.includes('/images/equipment/') && img.complete && img.naturalWidth > 0));
      assert.ok(loaded, listing.id + ' equipment image');
    }
-   console.log('PASS all 13 sample detail pages: French title, photo and WhatsApp reference');
+   console.log('PASS the launch listing detail page: French title, photo and WhatsApp reference');
    await page.getByRole('button',{name:'EN',exact:true}).click();
    await page.goto(root+'/pricing');await page.getByRole('button',{name:'USD $',exact:true}).click();assert.ok((await page.locator('body').innerText()).includes('$25'));await page.reload();assert.equal(await page.evaluate(()=>localStorage.getItem('equiplink_currency_v1')),'USD');
    await page.goto(root+'/equipment');
    await page.getByLabel('Select country').selectOption('RW');
-   await page.getByRole('heading',{name:/Tadano/}).first().waitFor();
+   await page.getByText('No equipment matches your current filter in this country yet.').first().waitFor();
    assert.equal(await page.evaluate(()=>localStorage.getItem('equiplink_currency_v1')),'RWF');
    await page.getByLabel('Select country').selectOption('BI');
-   await page.goto(root+'/equipment?q=komatsu');assert.ok((await page.locator('body').innerText()).includes('Komatsu Heavy-Duty'));
-   await page.goto(root+'/equipment?category=Excavators&type=RENT');assert.ok((await page.locator('body').innerText()).includes('CAT 320D'));
+   await page.goto(root+'/equipment?q=komatsu');assert.ok((await page.locator('body').innerText()).includes('Komatsu Wheel Loader'));
+   await page.goto(root+'/equipment?category=Excavators&type=RENT');assert.ok(!(await page.locator('body').innerText()).includes('CAT 320D Hydraulic Crawler'));
    for (const sort of ['price_asc', 'price_desc']) {
      await page.goto(root+'/equipment?sort='+sort);
-     await page.getByText('Komatsu Heavy-Duty Wheel Loader (With Experienced Operator)',{exact:true}).first().waitFor();
-     assert.ok((await page.locator('article').last().innerText()).includes('Komatsu Heavy-Duty'), 'price-on-request should sort after priced items');
+     await page.getByText('Komatsu Wheel Loader (Operator Included)',{exact:true}).first().waitFor();
+     assert.ok((await page.locator('article').last().innerText()).includes('Komatsu Wheel Loader'), 'price-on-request should sort after priced items');
    }
   }
   if(name==='mobile') {

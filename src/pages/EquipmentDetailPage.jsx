@@ -121,8 +121,8 @@ export default function EquipmentDetailPage() {
 
   const ownerDeleteUrl = buildAdminWhatsAppUrl(
     language === 'fr'
-      ? `Demande Propriétaire EquipLink : Je suis le propriétaire vérifié de l'annonce Réf ${listing.id} (${localizedTitle}). Merci de SUPPRIMER / RETIRER cette annonce (message envoyé depuis mon numéro WhatsApp vendeur enregistré).`
-      : `EquipLink Owner Request: I am the verified owner of listing Ref ${listing.id} (${localizedTitle}). Please permanently DELETE / REMOVE this listing (sent from my registered seller WhatsApp number).`
+      ? `Demande Propriétaire EquipLink : Je suis le propriétaire de l'annonce Réf ${listing.id} (${localizedTitle}). Merci de SUPPRIMER / RETIRER cette annonce (message envoyé depuis mon numéro WhatsApp vendeur enregistré).`
+      : `EquipLink Owner Request: I am the owner of listing Ref ${listing.id} (${localizedTitle}). Please permanently DELETE / REMOVE this listing (sent from my registered seller WhatsApp number).`
   );
 
   // Similar equipment (same category first, else same country, excluding current)
@@ -140,7 +140,7 @@ export default function EquipmentDetailPage() {
       try {
         await navigator.share({
           title: `${localizedTitle} | EquipLink Africa`,
-          text: `${localizedTitle} (${priceDisplay}) — ${listing.city_region}, ${localizedCountry}`,
+          text: `${localizedTitle} (${priceDisplay}) — ${[listing.city_region, localizedCountry].filter(Boolean).join(', ')}`,
           url: shareUrl,
         });
         return;
@@ -200,7 +200,7 @@ export default function EquipmentDetailPage() {
     },
     {
       label: language === 'fr' ? 'Localisation' : 'Yard Location',
-      value: `${listing.city_region}, ${localizedCountry}`,
+      value: `${[listing.city_region, localizedCountry].filter(Boolean).join(', ')}`,
       icon: MapPin,
     },
   ];
@@ -470,7 +470,7 @@ export default function EquipmentDetailPage() {
                 <div className="flex items-center gap-1.5 text-sm text-slate-600 mt-2">
                   <MapPin className="w-4 h-4 text-amber-500 shrink-0" />
                   <span className="font-medium">
-                    {listing.city_region}, {localizedCountry}
+                    {[listing.city_region, localizedCountry].filter(Boolean).join(', ')}
                   </span>
                 </div>
               </div>
@@ -584,15 +584,15 @@ export default function EquipmentDetailPage() {
                       <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
                         <Award className="w-3.5 h-3.5 text-amber-600" />
                         {language === 'fr'
-                          ? 'Concessionnaire Officiel'
-                          : 'Official Dealer'}
+                          ? 'Plan Enterprise'
+                          : 'Enterprise Plan'}
                       </span>
                     )}
                     {(listing.seller_tier === 'PRO' ||
                       listing.seller_tier === 'STARTER') && (
                       <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
                         <BadgeCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        {language === 'fr' ? 'Vendeur Vérifié' : 'Verified Seller'}
+                        {language === 'fr' ? 'Plan Vendeur' : 'Seller Plan'}
                       </span>
                     )}
                     {sellerProfile?.verified_nif && (
@@ -650,8 +650,8 @@ export default function EquipmentDetailPage() {
                 </a>
                 <p className="text-[11px] text-center text-slate-400">
                   {language === 'fr'
-                    ? 'Vérifié via le numéro WhatsApp enregistré de l’annonce.'
-                    : 'Verified via the WhatsApp number registered on this listing.'}
+                    ? 'Notre équipe vérifiera le numéro WhatsApp enregistré avant toute modification.'
+                    : 'Our team will verify the registered WhatsApp number before making changes.'}
                 </p>
               </div>
             </div>
@@ -665,7 +665,7 @@ export default function EquipmentDetailPage() {
               <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
                 {language === 'fr'
                   ? 'Équipements Similaires Disponibles'
-                  : 'Similar Verified Machinery'}
+                  : 'Similar Equipment'}
               </h2>
               <Link
                 to={`/equipment?category=${encodeURIComponent(listing.category)}`}
@@ -689,7 +689,7 @@ export default function EquipmentDetailPage() {
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="text-[11px] font-semibold text-slate-500 truncate">
-              {listing.city_region}
+              {listing.city_region || localizedCountry}
             </div>
             <div className="text-base font-black text-slate-950 truncate">
               {priceDisplay}

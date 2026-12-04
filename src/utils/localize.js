@@ -131,9 +131,9 @@ export function localizeSellerBio(seller, lang = 'en') {
 export function localizePlanBadge(badge = '', lang = 'en') {
   if (!badge || lang !== 'fr') return badge;
   const map = {
-    'Verified Seller': 'Vendeur Vérifié',
+    'Starter Plan': 'Plan Starter',
     'Pro Fleet': 'Flotte Pro',
-    'Official Dealer': 'Concessionnaire Officiel',
+    'Enterprise Plan': 'Plan Enterprise',
   };
   return map[badge] || badge;
 }

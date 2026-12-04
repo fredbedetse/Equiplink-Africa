@@ -184,10 +184,10 @@ export default function HomePage() {
             </div>
             <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
               <div className="text-amber-400 font-extrabold text-lg sm:text-xl">
-                {listings.length}+
+                {listings.length}
               </div>
               <div className="text-slate-300 font-medium">
-                {language === 'fr' ? 'Engins Vérifiés Actifs' : 'Verified Fleet Units'}
+                {language === 'fr' ? 'Annonces Actives' : 'Active Listings'}
               </div>
             </div>
             <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
@@ -368,8 +368,8 @@ export default function HomePage() {
             </h3>
             <p className="text-xs sm:text-sm text-slate-700 mt-0.5">
               {language === 'fr'
-                ? 'Envoyez votre besoin en 60 secondes — notre bureau de sourcing mobilise des propriétaires vérifiés.'
-                : 'Post your requirement in 60 seconds — our sourcing desk connects you with verified owners.'}
+                ? 'Envoyez votre besoin à notre équipe pour rechercher un engin.'
+                : 'Send your equipment request to our sourcing team.'}
             </p>
           </div>
           <Link
@@ -388,13 +388,13 @@ export default function HomePage() {
             <div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
                 {language === 'fr'
-                  ? 'Concessionnaires & Gestionnaires de Flotte Vérifiés'
-                  : 'Verified Equipment Dealers & Fleet Operators'}
+                  ? 'Vendeurs & Propriétaires d’Engins'
+                  : 'Equipment Sellers & Owners'}
               </h2>
               <p className="text-sm text-slate-600">
                 {language === 'fr'
-                  ? 'Entreprises vérifiées au Burundi et dans la région EAC'
-                  : 'Inspected fleet partners across Burundi and the East African Community'}
+                  ? 'Découvrez les vendeurs présents sur EquipLink Africa'
+                  : 'Browse sellers listed on EquipLink Africa'}
               </p>
             </div>
             <Link
@@ -423,15 +423,15 @@ export default function HomePage() {
                     <h3 className="font-bold text-slate-900 text-sm truncate">
                       {localizeSellerName(seller.name, language)}
                     </h3>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    {seller.verified_nif && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
                   </div>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    {seller.city}, {localizeCountry(seller.country, language)} •{' '}
-                    {seller.plan_tier === 'ENTERPRISE'
-                      ? language === 'fr'
-                        ? 'Concessionnaire Officiel'
-                        : 'Official Dealer'
-                      : seller.plan_tier}
+                    {[seller.city, localizeCountry(seller.country, language)].filter(Boolean).join(', ')} •{' '}
+                    {seller.plan_tier === 'FREE'
+                      ? language === 'fr' ? 'Vendeur' : 'Seller'
+                      : seller.plan_tier === 'ENTERPRISE'
+                        ? language === 'fr' ? 'Plan Enterprise' : 'Enterprise Plan'
+                        : seller.plan_tier}
                   </p>
                   <p className="text-xs text-slate-600 mt-1.5 line-clamp-2">
                     {localizeSellerBio(seller, language)}

@@ -85,11 +85,12 @@ export function buildListingWhatsAppUrl(listing, lang = 'en', displayCurrency) {
   const localizedTitle = localizeListingTitle(listing, lang);
   const localizedSeller = localizeSellerName(listing.seller_name, lang);
   const localizedCountry = localizeCountry(listing.country, lang);
+  const location = [listing.city_region, localizedCountry].filter(Boolean).join(', ');
 
   const message =
     lang === 'fr'
-      ? `Bonjour ${localizedSeller}, j'ai vu votre annonce "${localizedTitle}" (Réf: ${listing.id} • ${priceLabel}) à ${listing.city_region}, ${localizedCountry} sur *EquipLink Africa*. Est-ce toujours disponible ?`
-      : `Hello ${localizedSeller}, I saw your "${localizedTitle}" (Ref: ${listing.id} • ${priceLabel}) in ${listing.city_region}, ${localizedCountry} on *EquipLink Africa*. Is it currently available?`;
+      ? `Bonjour ${localizedSeller}, j'ai vu votre annonce "${localizedTitle}" (Réf: ${listing.id} • ${priceLabel}) à ${location} sur *EquipLink Africa*. Est-ce toujours disponible ?`
+      : `Hello ${localizedSeller}, I saw your "${localizedTitle}" (Ref: ${listing.id} • ${priceLabel}) in ${location} on *EquipLink Africa*. Is it currently available?`;
 
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }

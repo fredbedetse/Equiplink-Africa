@@ -122,7 +122,7 @@ export default function SafetyPage() {
         <h2 className="text-xl font-extrabold text-slate-900">
           {language === 'fr'
             ? 'Comprendre les Badges Vendeurs EquipLink Africa'
-            : 'Understanding EquipLink Seller Verification Badges'}
+            : 'Understanding EquipLink Seller Plan Badges'}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
@@ -131,14 +131,14 @@ export default function SafetyPage() {
               <Award className="w-4 h-4 text-amber-600" />
               <span>
                 {language === 'fr'
-                  ? 'Concessionnaire Officiel (Enterprise)'
-                  : 'Official Dealer (Enterprise)'}
+                  ? 'Plan Enterprise'
+                  : 'Enterprise Plan'}
               </span>
             </div>
             <p className="text-xs text-slate-700 leading-relaxed">
               {language === 'fr'
-                ? 'Entreprise établie disposant d’un dépôt physique vérifié, registre de commerce/NIF confirmé et flotte active.'
-                : 'Established machinery dealership or major plant-hire company with confirmed physical depot, business registration (NIF/RC), and active fleet.'}
+                ? 'Ce badge indique un plan vendeur. Il ne confirme pas à lui seul l’identité, le dépôt ou les documents.'
+                : 'This badge indicates a seller plan. It does not by itself verify identity, premises or documentation.'}
             </p>
           </div>
 
@@ -147,14 +147,14 @@ export default function SafetyPage() {
               <BadgeCheck className="w-4 h-4 text-emerald-600" />
               <span>
                 {language === 'fr'
-                  ? 'Vendeur Vérifié / Flotte Pro'
-                  : 'Verified Seller / Pro Fleet'}
+                  ? 'Plans Starter / Pro'
+                  : 'Starter / Pro Plans'}
               </span>
             </div>
             <p className="text-xs text-slate-700 leading-relaxed">
               {language === 'fr'
-                ? 'Propriétaire d’engins abonné ayant confirmé sa ligne WhatsApp active et fourni des photos réelles vérifiées par l’administrateur.'
-                : 'Subscribed fleet owner whose active WhatsApp line and real equipment photographs have been reviewed by EquipLink Admin.'}
+                ? 'Ces badges indiquent un plan vendeur et ne remplacent pas vos propres vérifications.'
+                : 'These badges indicate a seller plan and do not replace your own checks.'}
             </p>
           </div>
         </div>
@@ -231,8 +231,8 @@ export function NotFoundPage() {
       </h1>
       <p className="text-sm text-slate-600">
         {language === 'fr'
-          ? 'La page que vous recherchez a peut-être été déplacée. Parcourez les engins vérifiés ci-dessous.'
-          : 'The page you are looking for may have moved. Explore verified construction machinery below.'}
+          ? 'La page que vous recherchez a peut-être été déplacée. Parcourez les engins ci-dessous.'
+          : 'The page you are looking for may have moved. Explore construction machinery below.'}
       </p>
       <div className="flex items-center justify-center gap-3">
         <Link

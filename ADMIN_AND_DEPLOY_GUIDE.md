@@ -16,6 +16,8 @@ This guide walks you step-by-step through managing **EquipLink Africa** without 
    - Click the **`Sellers`** tab → **File → Import → Upload** → choose `google-sheets-templates/Sellers_Template.csv` → select **Replace current sheet**.
    - Click the **`Submissions`** tab → **File → Import → Upload** → choose `google-sheets-templates/Submissions_Template.csv` → select **Replace current sheet**.
 
+**If you already created a Google Sheet:** Updating this repository does not change your existing spreadsheet. Review the `Listings` and `Sellers` tabs, remove only the demonstration rows you do not want, and keep the real Komatsu listing (`EQ-BDI-000`) and its seller (`SEL-BDI-00`). Do not replace entire tabs if they contain real data you need. The updated templates include only that launch listing and its seller.
+
 ---
 
 ## STEP 2: Publish `Listings` & `Sellers` as Read-Only CSV Links

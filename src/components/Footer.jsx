@@ -103,8 +103,8 @@ export default function Footer() {
             <li>
               <Link to="/dealers" className="hover:text-amber-400 transition">
                 {language === 'fr'
-                  ? 'Annuaire Concessionnaires Vérifiés'
-                  : 'Verified Equipment Dealers'}
+                  ? 'Annuaire des vendeurs'
+                  : 'Equipment Sellers'}
               </Link>
             </li>
             <li>

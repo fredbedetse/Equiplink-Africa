@@ -112,8 +112,8 @@ export default function RequestEquipmentPage() {
         </h1>
         <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
           {language === 'fr'
-            ? 'Décrivez votre besoin de chantier en 60 secondes. Notre équipe mobilise immédiatement son réseau de propriétaires vérifiés au Burundi et en Afrique de l’Est.'
-            : 'Tell us what your project site requires in 60 seconds. Our sourcing desk matches you with verified fleet owners across Burundi and East Africa.'}
+            ? 'Décrivez votre besoin de chantier. Notre équipe recherchera les équipements disponibles.'
+            : 'Tell us what your project requires. Our team will look for available equipment.'}
         </p>
       </div>
 
@@ -393,8 +393,8 @@ export default function RequestEquipmentPage() {
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
                   {language === 'fr'
-                    ? '0% de frais pour l’entrepreneur — mise en relation directe avec des propriétaires vérifiés.'
-                    : '100% free for contractors — direct connection with verified machinery owners.'}
+                    ? 'Service gratuit pour l’entrepreneur — notre équipe recherche les équipements disponibles.'
+                    : 'Free for contractors — our team looks for available equipment.'}
                 </span>
               </li>
             </ul>
