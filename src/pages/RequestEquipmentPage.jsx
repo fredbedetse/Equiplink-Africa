@@ -11,13 +11,14 @@ import {
 import { useMarketplace } from '../context/MarketplaceContext';
 import { EQUIPMENT_CATEGORIES } from '../data/categories';
 import { COUNTRIES } from '../data/countries';
-import { buildAdminWhatsAppUrl } from '../utils/whatsapp';
+import { buildAdminWhatsAppUrl, isValidContactNumber } from '../utils/whatsapp';
 import { localizeCategory, localizeCountry } from '../utils/localize';
 
 const REAL_COUNTRIES = COUNTRIES.filter((c) => c.code !== 'ALL');
 
 export default function RequestEquipmentPage() {
   const { language } = useMarketplace();
+  const [phoneError, setPhoneError] = useState(false);
 
   const [req, setReq] = useState({
     category: 'Excavators',
@@ -54,6 +55,8 @@ export default function RequestEquipmentPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!isValidContactNumber(req.phone)) { setPhoneError(true); return; }
+    setPhoneError(false);
     const localizedCat = localizeCategory(req.category, language);
     const localizedCountry = localizeCountry(req.country, language);
     const urgencyFrMap = {
@@ -345,6 +348,9 @@ export default function RequestEquipmentPage() {
             />
           </div>
 
+          {phoneError && <p role="alert" className="text-red-800 text-sm font-semibold">
+            {language === 'fr' ? 'Veuillez saisir un numéro complet avec indicatif international.' : 'Please enter a complete phone number with the international country code.'}
+          </p>}
           <button
             type="submit"
             className="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-extrabold text-base py-4 px-6 rounded-2xl shadow-md transition cursor-pointer"

@@ -64,3 +64,38 @@ test('Apps Script validates submissions, ignores bots, and adds pending rows', (
   assert.equal(rows[0][1], 'PENDING');
   assert.equal(rows[0][23], '25765631220');
 });
+
+test('spreadsheet formula injection is escaped and email failure does not lose submission', () => {
+  const rows = [];
+  const context = vm.createContext({
+    ContentService: { createTextOutput: value => ({ value, setMimeType() { return this; } }), MimeType: { JSON: 'json' } },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => ({ appendRow: row => rows.push(row) }) }) },
+    Utilities: { formatDate: () => '2026-12-03' },
+    MailApp: { sendEmail: () => { throw new Error('email offline'); } },
+    console: { error() {} },
+  });
+  const code = readFileSync('google-sheets-templates/Code.gs', 'utf8').replace("const ADMIN_ALERT_EMAIL = '';", "const ADMIN_ALERT_EMAIL = 'admin@example.test';");
+  vm.runInContext(code, context);
+  const data = { title: '=1+1', description: ' =IMPORTXML("a","b")', seller_name: 'Owner', whatsapp_number: '+25765631220' };
+  const result = JSON.parse(context.doPost({ postData: { contents: JSON.stringify(data) } }).value);
+  assert.equal(result.ok, true);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0][2], "'=1+1");
+  assert.equal(rows[0][18], "' =IMPORTXML(\"a\",\"b\")");
+});
+
+test('expiration dates revoke paid and featured badges', () => {
+  assert.equal(normalizeSeller({ plan_tier: 'PRO', subscription_end_date: '2000-01-01' }).plan_tier, 'FREE');
+  assert.equal(normalizeSeller({ plan_tier: 'PRO', subscription_end_date: '2999-12-31' }).plan_tier, 'PRO');
+  assert.equal(normalizeListing({ is_featured: true, featured_until: '2000-01-01' }).is_featured, false);
+});
+
+test('small converted prices and complete international contact numbers are preserved', async () => {
+  const { formatCurrencyAmount, isValidContactNumber } = await import('../src/utils/whatsapp.js');
+  assert.equal(convertAmount(180, 'BIF', 'USD'), 0.03);
+  assert.equal(formatCurrencyAmount(0.03, 'USD'), '$0.03');
+  assert.equal(convertAmount(1, 'USD', 'BIF'), 6000);
+  assert.equal(isValidContactNumber('+257'), false);
+  assert.equal(isValidContactNumber('+257 65 63 12 20'), true);
+  assert.equal(isValidContactNumber('abcdefgh'), false);
+});

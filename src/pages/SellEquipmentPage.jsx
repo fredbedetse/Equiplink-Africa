@@ -14,18 +14,17 @@ import { useMarketplace } from '../context/MarketplaceContext';
 import { EQUIPMENT_CATEGORIES } from '../data/categories';
 import { COUNTRIES } from '../data/countries';
 import { submitEquipmentListing } from '../services/api';
+import { formatSubmissionMessage } from '../utils/submission';
 import {
   buildAdminWhatsAppUrl,
   convertAmount,
   formatCurrencyAmount,
+  isValidContactNumber,
 } from '../utils/whatsapp';
 
 const REAL_COUNTRIES = COUNTRIES.filter((c) => c.code !== 'ALL');
 
-export default function SellEquipmentPage() {
-  const { language } = useMarketplace();
-
-  const [form, setForm] = useState({
+const INITIAL_FORM = {
     title: '',
     category: 'Excavators',
     listing_type: 'RENT',
@@ -37,7 +36,7 @@ export default function SellEquipmentPage() {
     city_region: 'Bujumbura',
     brand: '',
     model: '',
-    year: '2020',
+    year: '',
     condition: 'Used - Good',
     hours_or_km: '',
     operator_included: 'Yes',
@@ -48,11 +47,16 @@ export default function SellEquipmentPage() {
     phone_number: '+257',
     seller_tier: 'FREE',
     website_honeypot: '', // Anti-bot trap (must stay empty)
-  });
+};
+
+export default function SellEquipmentPage() {
+  const { language } = useMarketplace();
+  const [form, setForm] = useState(INITIAL_FORM);
 
   const [submitting, setSubmitting] = useState(false);
   const [submittedResult, setSubmittedResult] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
+  const [submissionFailed, setSubmissionFailed] = useState(false);
 
   const selectedCountryObj =
     REAL_COUNTRIES.find((c) => c.name === form.country) || REAL_COUNTRIES[0];
@@ -78,6 +82,13 @@ export default function SellEquipmentPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
+    setSubmissionFailed(false);
+    if (!isValidContactNumber(form.whatsapp_number) || !isValidContactNumber(form.phone_number)) {
+      setErrorMsg(language === 'fr'
+        ? 'Veuillez saisir des numéros de téléphone complets avec indicatif international.'
+        : 'Please enter complete phone numbers with the international country code.');
+      return;
+    }
     setSubmitting(true);
 
     try {
@@ -85,10 +96,11 @@ export default function SellEquipmentPage() {
       setSubmittedResult(result);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
+      setSubmissionFailed(true);
       setErrorMsg(
         language === 'fr'
-          ? 'Une erreur réseau est survenue. Vous pouvez envoyer votre annonce directement par WhatsApp ci-dessous.'
-          : 'A network error occurred. You can send your listing directly via WhatsApp instead.'
+          ? 'Impossible d’enregistrer votre annonce. Vous pouvez l’envoyer directement par WhatsApp ci-dessous.'
+          : 'Your listing could not be saved. You can send it directly via WhatsApp instead.'
       );
     } finally {
       setSubmitting(false);
@@ -96,29 +108,7 @@ export default function SellEquipmentPage() {
   };
 
   // Pre-filled WhatsApp summary so sellers can also send camera-roll photos in 1 tap
-  const structuredWhatsAppSummary = buildAdminWhatsAppUrl(
-    language === 'fr'
-      ? `NOUVELLE ANNONCE EQUIPLINK AFRICA :\n` +
-        `• Machine : ${form.title || 'Équipement'}\n` +
-        `• Catégorie : ${form.category}\n` +
-        `• Type : ${form.listing_type} (${form.price_amount || 'Sur demande'} ${form.currency} ${form.price_unit})\n` +
-        `• Localisation : ${form.city_region}, ${form.country}\n` +
-        `• Marque/Modèle/Année : ${form.brand} ${form.model} (${form.year})\n` +
-        `• Heures/Km : ${form.hours_or_km || 'N/A'} | Opérateur : ${form.operator_included}\n` +
-        `• Vendeur : ${form.seller_name} (${form.whatsapp_number})\n` +
-        `• Plan : ${form.seller_tier}\n` +
-        `(J'envoie les photos de la machine ci-dessous)`
-      : `NEW EQUIPLINK LISTING SUBMISSION:\n` +
-        `• Machine: ${form.title || 'Equipment'}\n` +
-        `• Category: ${form.category}\n` +
-        `• Type: ${form.listing_type} (${form.price_amount || 'POA'} ${form.currency} ${form.price_unit})\n` +
-        `• Location: ${form.city_region}, ${form.country}\n` +
-        `• Brand/Model/Year: ${form.brand} ${form.model} (${form.year})\n` +
-        `• Hours/Km: ${form.hours_or_km || 'N/A'} | Operator: ${form.operator_included}\n` +
-        `• Seller: ${form.seller_name} (${form.whatsapp_number})\n` +
-        `• Plan: ${form.seller_tier}\n` +
-        `(Attaching machine photos below)`
-  );
+  const structuredWhatsAppSummary = buildAdminWhatsAppUrl(formatSubmissionMessage(form, language));
 
   const quickConciergeWhatsAppUrl = buildAdminWhatsAppUrl(
     language === 'fr'
@@ -202,7 +192,7 @@ export default function SellEquipmentPage() {
 
             <button
               type="button"
-              onClick={() => setSubmittedResult(null)}
+              onClick={() => { setForm(INITIAL_FORM); setSubmittedResult(null); }}
               className="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm py-4 px-6 rounded-2xl transition cursor-pointer"
             >
               {language === 'fr'
@@ -246,8 +236,11 @@ export default function SellEquipmentPage() {
           className="lg:col-span-8 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-7"
         >
           {errorMsg && (
-            <div className="bg-red-50 border border-red-200 text-red-800 text-sm font-semibold p-4 rounded-2xl">
-              {errorMsg}
+            <div role="alert" className="bg-red-50 border border-red-200 text-red-800 text-sm font-semibold p-4 rounded-2xl">
+              {errorMsg}{' '}
+              {submissionFailed && <a href={structuredWhatsAppSummary} target="_blank" rel="noopener noreferrer" className="underline">
+                {language === 'fr' ? 'Envoyer cette fiche sur WhatsApp' : 'Send these details on WhatsApp'}
+              </a>}
             </div>
           )}
 
@@ -371,8 +364,8 @@ export default function SellEquipmentPage() {
                 </label>
                 <input
                   type="number"
-                  min="1985"
-                  max="2027"
+                  min="1900"
+                  max={new Date().getFullYear() + 1}
                   value={form.year}
                   onChange={(e) => handleChange('year', e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm"

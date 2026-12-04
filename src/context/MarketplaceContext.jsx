@@ -58,6 +58,7 @@ export function MarketplaceProvider({ children }) {
   const [listings, setListings] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [dataError, setDataError] = useState(false);
 
   const setLanguage = (nextLang) => {
     setLanguageState(nextLang);
@@ -103,13 +104,20 @@ export function MarketplaceProvider({ children }) {
     let mounted = true;
     async function loadInitialData() {
       setLoading(true);
-      const [loadedListings, loadedSellers] = await Promise.all([
+      const [loadedListings, loadedSellers] = await Promise.allSettled([
         fetchApprovedListings(),
         fetchVerifiedSellers(),
       ]);
       if (mounted) {
-        setListings(loadedListings);
-        setSellers(loadedSellers);
+        const currentSellers = loadedSellers.status === 'fulfilled' ? loadedSellers.value : [];
+        const currentListings = loadedListings.status === 'fulfilled' ? loadedListings.value : [];
+        const sellerById = new Map(currentSellers.map((seller) => [seller.seller_id, seller]));
+        setListings(currentListings.map((listing) => ({
+          ...listing,
+          seller_tier: sellerById.get(listing.seller_id)?.plan_tier || 'FREE',
+        })));
+        setSellers(currentSellers);
+        setDataError(loadedListings.status === 'rejected' || loadedSellers.status === 'rejected');
         setLoading(false);
       }
     }
@@ -147,6 +155,7 @@ export function MarketplaceProvider({ children }) {
         countryFilteredListings,
         sellers,
         loading,
+        dataError,
       }}
     >
       {children}

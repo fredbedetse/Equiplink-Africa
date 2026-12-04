@@ -110,11 +110,12 @@ function doPost(e) {
       'FALSE',
       '',
       todayIso,
-    ]);
+    ].map(safeSheetCell));
 
     // 4. Optional Instant Admin Email Notification
     if (ADMIN_ALERT_EMAIL) {
-      MailApp.sendEmail({
+      try {
+        MailApp.sendEmail({
         to: ADMIN_ALERT_EMAIL,
         subject: '[EquipLink Africa] New Equipment Submission: ' + data.title,
         body:
@@ -126,13 +127,24 @@ function doPost(e) {
           'Seller: ' + data.seller_name + ' (WhatsApp: +' + cleanWhatsapp + ')\n' +
           'Desired Plan: ' + data.seller_tier + '\n\n' +
           'Open your Google Sheet `Submissions` tab to verify photos and copy approved rows to `Listings`.',
-      });
+        });
+      } catch (mailError) {
+        // The row is already saved; do not report a failed submission or encourage duplicates.
+        console.error('Admin notification failed:', mailError);
+      }
     }
 
     return jsonResponse({ ok: true, id: submissionId });
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) });
   }
+}
+
+// Sheets interprets a leading equals sign as a formula, even in appendRow.
+// Treat all user-controlled formula-like strings as literal text.
+function safeSheetCell(value) {
+  if (typeof value === 'string' && /^[\s]*[=+\-@]/.test(value)) return "'" + value;
+  return value;
 }
 
 function jsonResponse(payload) {

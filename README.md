@@ -11,7 +11,9 @@ Built for launching in **Burundi** (Bujumbura, Gitega, Ngozi, Rumonge, Muyinga) 
 - **Multi-Country & Bilingual (`EN / FR`):** Burundi launch defaults (`BIF` & `USD`) + instant switcher for Rwanda, Uganda, Kenya, Tanzania, and All East Africa.
 - **Built-in Monetization:** Free Seller ($0), Starter ($10/mo), Professional ($25/mo), Enterprise Dealer ($49/mo), Featured Equipment Boosts, and Dealer Storefronts (`/dealers/:slug`).
 - **Google Sheets Serverless Backend:** Zero SQL maintenance—manage listings, verified dealers, and subscription expiry dates right from Google Sheets (`google-sheets-templates/`).
-- **Ultra-Lightweight Performance:** ~92 KB gzipped bundle designed for fast loading on East African mobile networks.
+- **Lightweight frontend:** A production build is optimized for mobile networks; check the build output for current bundle sizes.
+
+> **Before launch:** The built-in dataset and CSV templates contain demonstration listings and sellers alongside the owner's Komatsu listing. Replace or remove the examples and verify seller claims before presenting the site as a live marketplace. Google Sheets and the submission webhook require separate setup; see the admin guide. If a configured live feed is unavailable, the site shows a warning instead of silently substituting sample data.
 
 ---
 
@@ -27,9 +29,14 @@ cp .env.example .env
 # 3. Start development server on port 5173
 npm run dev
 
-# 4. Build for production
+# 4. Run automated tests and build for production
+npm test
 npm run build
 ```
+
+### Browser checks (optional)
+
+Install Chromium once with `npx playwright install chromium`. In one terminal, run `npm run build` followed by `npm run preview`. In another terminal, run `npm run test:browser`. The browser tests use local preview data and do not send WhatsApp messages or create live submissions.
 
 ---
 

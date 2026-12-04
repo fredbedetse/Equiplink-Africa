@@ -42,6 +42,8 @@ This guide walks you step-by-step through managing **EquipLink Africa** without 
    - **Execute as:** `Me`
    - **Who has access:** `Anyone`
    - Click **Deploy**, authorize your Google account, and copy the **Web app URL** (this is your `VITE_GOOGLE_APPS_SCRIPT_SUBMISSION_URL`).
+5. If you previously deployed this script, paste the updated `Code.gs`, then use **Deploy → Manage deployments → Edit → New version → Deploy** to publish the fixes. Changing the repository alone does not update your Google Apps Script deployment.
+6. Test with a real submission and check that it appears as `PENDING` on the private `Submissions` tab. Avoid publishing that tab.
 
 ---
 
