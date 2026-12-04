@@ -63,6 +63,7 @@ export default function DealersPage() {
     language,
     listings,
     sellers,
+    loading,
   } = useMarketplace();
 
   const [tierFilter, setTierFilter] = useState('ALL');
@@ -74,6 +75,9 @@ export default function DealersPage() {
   );
 
   if (slug) {
+    if (!selectedDealer && loading) {
+      return <div className="max-w-3xl mx-auto px-4 py-16 text-center" role="status">{language === 'fr' ? 'Chargement du partenaire…' : 'Loading dealer…'}</div>;
+    }
     if (!selectedDealer) {
       return (
         <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">

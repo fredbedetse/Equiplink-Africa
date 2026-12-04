@@ -108,7 +108,12 @@ export function normalizeListing(raw) {
 
   return {
     ...raw,
-    status: String(raw.status || 'APPROVED').toUpperCase(),
+    status: String(raw.status || '').trim().toUpperCase(),
+    id: String(raw.id || '').trim(),
+    country: String(raw.country || '').trim(),
+    category: String(raw.category || '').trim(),
+    city_region: String(raw.city_region || '').trim(),
+    condition: String(raw.condition || '').trim(),
     listing_type: String(raw.listing_type || 'RENT').toUpperCase(),
     price_amount: Number(raw.price_amount || 0),
     year: Number(raw.year || 0) || raw.year,
@@ -146,6 +151,8 @@ export function normalizeSeller(raw) {
 
   return {
     ...raw,
+    country: String(raw.country || '').trim(),
+    name: String(raw.name || '').trim(),
     slug,
     plan_tier: activeTier,
     verified_nif:
@@ -153,6 +160,14 @@ export function normalizeSeller(raw) {
       String(raw.verified_nif).toUpperCase() === 'TRUE' ||
       String(raw.verified_nif).toUpperCase() === 'YES',
   };
+}
+
+function assertCsvColumns(csvText, required) {
+  const headerLine = String(csvText).replace(/^\uFEFF/, '').split(/\r?\n/, 1)[0];
+  const headers = headerLine.split(',').map((header) => header.trim().replace(/^"|"$/g, '').toLowerCase().replace(/\s+/g, '_'));
+  if (!required.every((column) => headers.includes(column))) {
+    throw new Error('Invalid Google Sheet CSV headers');
+  }
 }
 
 /**
@@ -172,8 +187,10 @@ export async function fetchApprovedListings({ forceRefresh = false } = {}) {
       const cached = sessionStorage.getItem(CACHE_KEY_LISTINGS);
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (Date.now() - parsed.timestamp < CACHE_TTL_MS) {
-          return parsed.data;
+        if (Date.now() - parsed.timestamp < CACHE_TTL_MS && Array.isArray(parsed.data)) {
+          return parsed.data.map(normalizeListing).filter(
+            (item) => item.status === 'APPROVED' && item.id && item.country
+          );
         }
       }
     } catch {
@@ -185,10 +202,11 @@ export async function fetchApprovedListings({ forceRefresh = false } = {}) {
     const response = await fetch(sheetsUrl);
     if (!response.ok) throw new Error('Failed to fetch Google Sheet CSV');
     const csvText = await response.text();
-    const parsedRows = parseCsvToObjects(csvText);
+    assertCsvColumns(csvText, ['id', 'status', 'country']);
+    const parsedRows = parseCsvToObjects(csvText.replace(/^\uFEFF/, ''));
     const approved = parsedRows
       .map(normalizeListing)
-      .filter((item) => item.status === 'APPROVED');
+      .filter((item) => item.status === 'APPROVED' && item.id && item.country);
 
     try {
       sessionStorage.setItem(
@@ -201,10 +219,8 @@ export async function fetchApprovedListings({ forceRefresh = false } = {}) {
 
     return approved;
   } catch (err) {
-    console.warn('Falling back to built-in listings:', err);
-    return MOCK_LISTINGS.map(normalizeListing).filter(
-      (item) => item.status === 'APPROVED'
-    );
+    console.error('Could not load listings from Google Sheets:', err);
+    throw new Error('Could not load listings from Google Sheets');
   }
 }
 
@@ -219,8 +235,8 @@ export async function fetchVerifiedSellers({ forceRefresh = false } = {}) {
       const cached = sessionStorage.getItem(CACHE_KEY_SELLERS);
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (Date.now() - parsed.timestamp < CACHE_TTL_MS) {
-          return parsed.data;
+        if (Date.now() - parsed.timestamp < CACHE_TTL_MS && Array.isArray(parsed.data)) {
+          return parsed.data.map(normalizeSeller).filter((seller) => seller.seller_id);
         }
       }
     } catch {
@@ -232,7 +248,8 @@ export async function fetchVerifiedSellers({ forceRefresh = false } = {}) {
     const response = await fetch(sellersUrl);
     if (!response.ok) throw new Error('Failed to fetch Google Sheet Sellers CSV');
     const csvText = await response.text();
-    const parsed = parseCsvToObjects(csvText).map(normalizeSeller);
+    assertCsvColumns(csvText, ['seller_id', 'name']);
+    const parsed = parseCsvToObjects(csvText.replace(/^\uFEFF/, '')).map(normalizeSeller).filter((seller) => seller.seller_id);
 
     if (parsed.length > 0) {
       try {
@@ -245,10 +262,10 @@ export async function fetchVerifiedSellers({ forceRefresh = false } = {}) {
       }
       return parsed;
     }
-    return MOCK_SELLERS.map(normalizeSeller);
+    return [];
   } catch (err) {
-    console.warn('Falling back to built-in sellers:', err);
-    return MOCK_SELLERS.map(normalizeSeller);
+    console.error('Could not load sellers from Google Sheets:', err);
+    throw new Error('Could not load sellers from Google Sheets');
   }
 }
 

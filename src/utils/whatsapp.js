@@ -42,23 +42,19 @@ export function convertAmount(amount, fromCurrency = 'USD', toCurrency = 'USD') 
   const inUsd = numeric / fromRate;
   const rawConverted = inUsd * toRate;
 
-  if (toCurrency === 'USD') {
-    return rawConverted >= 100
-      ? Math.round(rawConverted)
-      : Math.round(rawConverted);
-  }
-  // Round large local currencies cleanly to nearest 500 (or 10 for KES)
-  if (toCurrency === 'KES') {
-    return Math.round(rawConverted / 10) * 10;
-  }
-  return Math.round(rawConverted / 500) * 500;
+  // Do not round small values to zero or hide meaningful differences in prices.
+  return toCurrency === 'USD'
+    ? Math.round(rawConverted * 100) / 100
+    : Math.round(rawConverted);
 }
 
 /**
  * Formats any numeric amount in a given currency code
  */
 export function formatCurrencyAmount(amount, currency = 'USD') {
-  const formatted = new Intl.NumberFormat('en-US').format(Math.round(amount));
+  const formatted = new Intl.NumberFormat('en-US', {
+    maximumFractionDigits: currency === 'USD' ? 2 : 0,
+  }).format(amount);
   if (currency === 'USD') {
     return `$${formatted}`;
   }
@@ -70,6 +66,12 @@ export function formatCurrencyAmount(amount, currency = 'USD') {
  */
 export function sanitizeWhatsAppNumber(rawNumber = '') {
   return String(rawNumber).replace(/[^\d]/g, '');
+}
+
+// Reject incomplete country prefixes and malformed phone numbers in forms.
+export function isValidContactNumber(value) {
+  const normalized = String(value || '').replace(/[\s().-]/g, '');
+  return /^\+?[1-9]\d{7,14}$/.test(normalized);
 }
 
 /**

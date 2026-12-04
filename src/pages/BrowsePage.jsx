@@ -21,24 +21,16 @@ import {
 } from '../utils/localize';
 import CategoryIcon from '../components/CategoryIcon';
 import EquipmentCard from '../components/EquipmentCard';
+import { FX_RATES_PER_USD } from '../utils/whatsapp';
 
 /**
  * Approximate FX helper solely for consistent Low->High / High->Low sorting
  * across mixed USD and local East African currency listings.
  */
-const APPROX_USD_RATES = {
-  USD: 1,
-  BIF: 1 / 6000,
-  RWF: 1 / 1350,
-  UGX: 1 / 3700,
-  KES: 1 / 130,
-  TZS: 1 / 2600,
-};
-
 function toComparableUsd(listing) {
   const amount = Number(listing.price_amount || 0);
-  const rate = APPROX_USD_RATES[listing.currency] || 1;
-  return amount * rate;
+  const rate = FX_RATES_PER_USD[listing.currency] || 1;
+  return amount / rate;
 }
 
 export default function BrowsePage() {
@@ -173,11 +165,14 @@ export default function BrowsePage() {
       if (sortBy === 'newest') {
         return String(b.created_at).localeCompare(String(a.created_at));
       }
-      if (sortBy === 'price_asc') {
-        return toComparableUsd(a) - toComparableUsd(b);
-      }
-      if (sortBy === 'price_desc') {
-        return toComparableUsd(b) - toComparableUsd(a);
+      if (sortBy === 'price_asc' || sortBy === 'price_desc') {
+        const priceA = toComparableUsd(a);
+        const priceB = toComparableUsd(b);
+        // Price-on-request listings must not appear as free equipment.
+        if (priceA <= 0 || priceB <= 0) {
+          return priceA <= 0 && priceB <= 0 ? 0 : priceA <= 0 ? 1 : -1;
+        }
+        return sortBy === 'price_asc' ? priceA - priceB : priceB - priceA;
       }
       // Default: 'featured' first, then newest
       if (a.is_featured !== b.is_featured) {
