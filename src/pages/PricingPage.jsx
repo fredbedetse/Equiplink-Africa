@@ -70,8 +70,8 @@ export default function PricingPage() {
 
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
           {language === 'fr'
-            ? 'Commencez gratuitement avec 2 machines, ou passez aux plans Vérifiés pour recevoir plus d’appels et de messages WhatsApp de chantiers sérieux.'
-            : 'Start free with up to 2 machines, or upgrade for Verified Dealer badges, priority category ranking, and Featured Homepage placement.'}
+            ? 'Commencez gratuitement avec 2 machines ou découvrez nos plans vendeurs.'
+            : 'Start free with up to 2 machines, or explore paid plans for additional visibility.'}
         </p>
 
         {/* Currency Switcher Pill on Pricing Page */}
@@ -357,8 +357,8 @@ export default function PricingPage() {
             </h2>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
               {language === 'fr'
-                ? 'Pas besoin de carte Visa internationale. Cliquez sur le plan choisi, recevez nos coordonnées officielles sur WhatsApp, et votre badge Vérifié est activé dès réception.'
-                : 'No international credit card required. Tap your chosen plan to open WhatsApp with our team, pay via local Mobile Money or bank transfer, and get verified immediately.'}
+                ? 'Pas besoin de carte Visa internationale. Contactez notre équipe sur WhatsApp pour organiser le paiement et l’activation du plan.'
+                : 'No international credit card required. Contact our team on WhatsApp to arrange payment and plan activation.'}
             </p>
           </div>
 
@@ -416,13 +416,13 @@ export default function PricingPage() {
           <div className="bg-white border border-slate-200 rounded-2xl p-5">
             <h3 className="font-extrabold text-slate-900 text-sm sm:text-base">
               {language === 'fr'
-                ? 'Comment obtenir le badge Vendeur Vérifié ?'
-                : 'How do I earn the Verified Seller or Official Dealer badge?'}
+                ? 'Comment activer un plan vendeur ?'
+                : 'How do I activate a seller plan?'}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
               {language === 'fr'
-                ? 'Avec tout plan dès 10$/mois après vérification rapide de votre numéro WhatsApp et d’une photo réelle de vos machines ou registre NIF/RC.'
-                : 'Included on Starter ($10), Pro ($25), and Enterprise ($49) plans once our team confirms your active WhatsApp line and yard/NIF details.'}
+                ? 'Contactez notre équipe sur WhatsApp pour discuter du plan et des vérifications nécessaires.'
+                : 'Contact our team on WhatsApp to discuss the plan and any required checks.'}
             </p>
           </div>
         </div>

@@ -674,8 +674,8 @@ export default function SellEquipmentPage() {
                   </option>
                   <option value="STARTER">
                     {language === 'fr'
-                      ? 'Starter (10$/mois — Badge Vérifié)'
-                      : 'Starter ($10/mo — Verified Badge)'}
+                      ? 'Starter (10$/mois)'
+                      : 'Starter ($10/mo)'}
                   </option>
                   <option value="PRO">
                     {language === 'fr'

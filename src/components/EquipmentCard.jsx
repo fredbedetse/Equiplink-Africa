@@ -63,7 +63,7 @@ export default function EquipmentCard({ listing }) {
       return (
         <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
           <Award className="w-3 h-3 text-amber-600" />
-          {language === 'fr' ? 'Concessionnaire Officiel' : 'Official Dealer'}
+          {language === 'fr' ? 'Plan Enterprise' : 'Enterprise Plan'}
         </span>
       );
     }
@@ -71,7 +71,7 @@ export default function EquipmentCard({ listing }) {
       return (
         <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
           <BadgeCheck className="w-3 h-3 text-emerald-600" />
-          {language === 'fr' ? 'Vendeur Vérifié' : 'Verified Seller'}
+          {language === 'fr' ? 'Plan Vendeur' : 'Seller Plan'}
         </span>
       );
     }
@@ -117,7 +117,7 @@ export default function EquipmentCard({ listing }) {
         <div className="absolute bottom-2.5 left-2.5 bg-slate-950/80 backdrop-blur-xs text-white text-xs font-medium px-2.5 py-1 rounded-md flex items-center gap-1">
           <MapPin className="w-3.5 h-3.5 text-amber-400" />
           <span>
-            {listing.city_region}, {localizedCountry}
+            {[listing.city_region, localizedCountry].filter(Boolean).join(', ')}
           </span>
         </div>
       </Link>

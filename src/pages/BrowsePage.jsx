@@ -536,8 +536,8 @@ export default function BrowsePage() {
                 {filteredListings.length}
               </strong>{' '}
               {language === 'fr'
-                ? 'équipement(s) vérifié(s) disponible(s)'
-                : 'verified machine(s) available'}
+                ? 'annonce(s) disponible(s)'
+                : 'listing(s) available'}
             </div>
 
             {activeFilterCount > 0 && (

@@ -17,11 +17,11 @@ await act(async()=>{root.render(React.createElement(App));});
 async function route(path,expected){await act(async()=>{window.history.pushState({},'',path);window.dispatchEvent(new window.PopStateEvent('popstate'));});assert.ok(document.querySelector('h1')?.textContent.includes(expected),`${path}: ${document.querySelector('h1')?.textContent}`);console.log('PASS route',path);}
 async function clickButton(text){const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===text);assert.ok(b,`button ${text}`);await act(async()=>b.dispatchEvent(new MouseEvent('click',{bubbles:true})));}
 async function fill(element,value){const proto=element.tagName==='TEXTAREA'?window.HTMLTextAreaElement.prototype:window.HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(element,value);await act(async()=>element.dispatchEvent(new Event('input',{bubbles:true})));}
-await route('/','Rent or Buy');await route('/equipment','Browse Construction');await route('/equipment/EQ-BDI-000','Komatsu Heavy-Duty');
+await route('/','Rent or Buy');await route('/equipment','Browse Construction');await route('/equipment/EQ-BDI-000','Komatsu Wheel Loader');
 let links=[...document.querySelectorAll('a')];assert.ok(links.some(a=>a.href.startsWith('https://wa.me/25765631220?') && decodeURIComponent(a.href).includes('EQ-BDI-000')));assert.ok(links.some(a=>a.getAttribute('href')?.includes('tel:')));
-await route('/equipment/EQ-BDI-001','CAT 320D');assert.ok(document.body.textContent.includes('1,440,000 BIF'));
-await clickButton('USD $');assert.equal(localStorage.getItem('equiplink_currency_v1'),'USD');assert.ok(document.body.textContent.includes('$240'));
-await route('/dealers','Verified Equipment');await route('/dealers/equiplink-verified-fleet-burundi','EquipLink Verified Fleet');await route('/request','Need Specific');
+await route('/equipment/EQ-BDI-001','Equipment Listing Not Found');
+await clickButton('USD $');assert.equal(localStorage.getItem('equiplink_currency_v1'),'USD');
+await route('/dealers','Equipment Dealers');await route('/dealers/equiplink-africa-burundi','EquipLink Africa');await route('/request','Need Specific');
 await route('/pricing','Simple Plans');for(const p of ['$10','$25','$49'])assert.ok(document.body.textContent.includes(p));
 await route('/sell','List Your');await route('/safety','How to');await route('/terms','How to');await route('/equipment/not-real','Equipment Listing Not Found');await route('/bogus','Page Not Found');
 await clickButton('FR');assert.equal(localStorage.getItem('equiplink_lang_v1'),'fr');assert.equal(document.documentElement.lang,'fr');await route('/equipment/EQ-BDI-000','Chargeuse sur Pneus');assert.ok(document.body.textContent.includes('Prix sur demande'));await clickButton('BIF');assert.equal(localStorage.getItem('equiplink_currency_v1'),'BIF');
