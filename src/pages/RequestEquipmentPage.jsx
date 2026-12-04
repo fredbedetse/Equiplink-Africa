@@ -12,7 +12,7 @@ import { useMarketplace } from '../context/MarketplaceContext';
 import { EQUIPMENT_CATEGORIES } from '../data/categories';
 import { COUNTRIES } from '../data/countries';
 import { buildAdminWhatsAppUrl } from '../utils/whatsapp';
-import { localizeCategory } from '../utils/localize';
+import { localizeCategory, localizeCountry } from '../utils/localize';
 
 const REAL_COUNTRIES = COUNTRIES.filter((c) => c.code !== 'ALL');
 
@@ -55,6 +55,14 @@ export default function RequestEquipmentPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const localizedCat = localizeCategory(req.category, language);
+    const localizedCountry = localizeCountry(req.country, language);
+    const urgencyFrMap = {
+      'Immediate (Within 48h)': 'Urgent (Sous 48h)',
+      'This Week': 'Cette semaine',
+      'Within 2-4 Weeks': 'Sous 2 à 4 semaines',
+    };
+    const localizedUrgency =
+      language === 'fr' ? urgencyFrMap[req.urgency] || req.urgency : req.urgency;
 
     const waMessage =
       language === 'fr'
@@ -62,8 +70,8 @@ export default function RequestEquipmentPage() {
           `• Catégorie : ${localizedCat} (Qté : ${req.quantity})\n` +
           `• Machine / Capacité souhaitée : ${req.specs || localizedCat}\n` +
           `• Besoin : ${req.request_type === 'SALE' ? 'Achat' : 'Location'}\n` +
-          `• Lieu du chantier : ${req.city_site}, ${req.country}\n` +
-          `• Urgence / Début : ${req.urgency}\n` +
+          `• Lieu du chantier : ${req.city_site}, ${localizedCountry}\n` +
+          `• Urgence / Début : ${localizedUrgency}\n` +
           `• Durée estimée : ${req.duration || 'À préciser'}\n` +
           `• Opérateur requis : ${req.operator_needed === 'Yes' ? 'Oui' : 'Non'}\n` +
           `• Client / Entreprise : ${req.company_or_name} (${req.phone})\n` +

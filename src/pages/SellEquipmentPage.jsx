@@ -142,7 +142,7 @@ export default function SellEquipmentPage() {
 
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-950">
             {language === 'fr'
-              ? 'Annonce Enregistrée ! Dernière Étape : Envoyez Vos Photos'
+              ? 'Fiche prête ! Dernière étape : Envoyez vos photos sur WhatsApp'
               : 'Listing Details Ready! Final Step: Attach Photos on WhatsApp'}
           </h1>
 

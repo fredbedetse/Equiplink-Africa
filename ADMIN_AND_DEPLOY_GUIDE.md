@@ -59,7 +59,7 @@ This guide walks you step-by-step through managing **EquipLink Africa** without 
 ### Approving a New Machine
 1. Check new rows in the `Submissions` tab (or messages on your Admin WhatsApp).
 2. Verify real daylight photos and valid East African WhatsApp number (`+257`, `+250`, `+256`, `+254`, `+255`).
-3. Copy the verified row into `Listings`, assign a clean ID (e.g., `EQ-BDI-015`), and set `status` = **`APPROVED`**.
+3. Copy the verified row into the first 29 columns of `Listings`, assign a clean ID (e.g., `EQ-BDI-015`), and set `status` = **`APPROVED`**. Add French translations in `title_fr` and `description_fr` (columns AD and AE); the English text is used as a fallback if these are empty.
 4. Within ~5 minutes, the machine appears live on EquipLink Africa!
 
 ### Activating Paid Subscriptions ($10 / $25 / $49) via Mobile Money
@@ -71,7 +71,7 @@ This guide walks you step-by-step through managing **EquipLink Africa** without 
 4. **Automatic Expiry Built-In:** If `subscription_end_date` or `featured_until` passes without renewal, the React website automatically reverts expired Featured placements and paid seller badges back to standard Free placement!
 
 ### Handy Google Sheets Formulas for Your `Sellers` Tab
-- **Count Active Listings per Seller** (add column `N` in `Sellers`):
+- **Count Active Listings per Seller** (add column `O` in `Sellers`; column `N` holds `bio_fr`):
   ```excel
   =COUNTIFS(Listings!V:V, A2, Listings!B:B, "APPROVED")
   ```

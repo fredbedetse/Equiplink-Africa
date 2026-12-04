@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import vm from 'node:vm';
+import { MOCK_LISTINGS } from '../src/data/mockListings.js';
+import { MOCK_SELLERS } from '../src/data/mockSellers.js';
+import { EQUIPMENT_CATEGORIES } from '../src/data/categories.js';
+import { UI_TEXT } from '../src/data/translations.js';
+import { parseCsvToObjects, normalizeListing, normalizeSeller, submitEquipmentListing } from '../src/services/api.js';
+import { convertAmount, buildListingWhatsAppUrl } from '../src/utils/whatsapp.js';
+
+const csv = (name) => parseCsvToObjects(readFileSync(`google-sheets-templates/${name}_Template.csv`, 'utf8'));
+
+test('spreadsheet templates preserve the submission schema and translated sample data', () => {
+  const listings = csv('Listings');
+  const sellers = csv('Sellers');
+  const submissionHeader = readFileSync('google-sheets-templates/Submissions_Template.csv', 'utf8').split(/\r?\n/)[0].split(',');
+  assert.deepEqual(Object.keys(listings[0]).slice(0, 29), submissionHeader);
+  assert.equal(listings.length, MOCK_LISTINGS.length);
+  assert.equal(sellers.length, MOCK_SELLERS.length);
+  for (const listing of listings.map(normalizeListing)) {
+    assert.ok(listing.title_fr && listing.description_fr);
+    assert.equal(listing.whatsapp_number, '25765631220');
+    assert.ok(existsSync(`public${listing.main_image_url}`));
+  }
+  for (const seller of sellers.map(normalizeSeller)) assert.ok(seller.bio_fr);
+  assert.deepEqual(parseCsvToObjects('a,b\n"one, two","line 1\nline 2"\n'), [{ a: 'one, two', b: 'line 1\nline 2' }]);
+});
+
+test('categories, translations, currency, and owner listing', () => {
+  assert.equal(EQUIPMENT_CATEGORIES.length, 11);
+  assert.deepEqual(Object.keys(UI_TEXT.en).sort(), Object.keys(UI_TEXT.fr).sort());
+  assert.equal(convertAmount(25, 'USD', 'BIF'), 150000);
+  assert.equal(convertAmount(1800000, 'BIF', 'USD'), 300);
+  const owner = normalizeListing(MOCK_LISTINGS[0]);
+  assert.equal(owner.id, 'EQ-BDI-000');
+  assert.equal(owner.operator_included, 'Yes');
+  assert.equal(owner.price_amount, 0);
+  assert.ok(decodeURIComponent(buildListingWhatsAppUrl(owner, 'fr', 'BIF')).includes('EQ-BDI-000'));
+});
+
+test('seller form without configured webhook requires WhatsApp handoff', async () => {
+  assert.equal((await submitEquipmentListing({})).mode, 'local_preview');
+  assert.equal((await submitEquipmentListing({ website_honeypot: 'spam' })).mode, 'honeypot_blocked');
+});
+
+test('Apps Script validates submissions, ignores bots, and adds pending rows', () => {
+  const rows = [];
+  const output = (payload) => ({ value: payload, setMimeType() { return this; } });
+  const context = vm.createContext({
+    ContentService: { createTextOutput: output, MimeType: { JSON: 'json' } },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => ({ appendRow: row => rows.push(row) }) }) },
+    Utilities: { formatDate: () => '2026-12-03' },
+  });
+  vm.runInContext(readFileSync('google-sheets-templates/Code.gs', 'utf8'), context);
+  const post = (value) => JSON.parse(context.doPost({ postData: { contents: JSON.stringify(value) } }).value);
+  assert.equal(post({}).ok, false);
+  assert.equal(post({ website_honeypot: 'bot' }).ignored, true);
+  assert.equal(rows.length, 0);
+  const result = post({ title: 'Excavator', seller_name: 'Owner', whatsapp_number: '+25765631220' });
+  assert.equal(result.ok, true);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].length, 29);
+  assert.equal(rows[0][1], 'PENDING');
+  assert.equal(rows[0][23], '25765631220');
+});
