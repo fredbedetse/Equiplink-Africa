@@ -5,24 +5,99 @@ import { fetchApprovedListings, fetchVerifiedSellers } from '../services/api';
 
 const MarketplaceContext = createContext(null);
 
+const STORAGE_KEYS = {
+  lang: 'equiplink_lang_v1',
+  country: 'equiplink_country_v1',
+  currency: 'equiplink_currency_v1',
+};
+
+function detectInitialLanguage() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEYS.lang);
+    if (saved === 'fr' || saved === 'en') return saved;
+  } catch {
+    // Ignore storage access errors
+  }
+
+  // Auto-detect French for Francophone Burundi / Rwanda phone browsers
+  if (typeof navigator !== 'undefined') {
+    const browserLang = String(
+      navigator.language || (navigator.languages && navigator.languages[0]) || ''
+    ).toLowerCase();
+    if (browserLang.startsWith('fr')) {
+      return 'fr';
+    }
+  }
+  return 'en';
+}
+
+function detectInitialCountry() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEYS.country);
+    if (saved && COUNTRIES.some((c) => c.code === saved)) return saved;
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'BI';
+}
+
+function detectInitialCurrency() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEYS.currency);
+    if (saved) return saved;
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'BIF';
+}
+
 export function MarketplaceProvider({ children }) {
-  // Default launch market: Burundi ('BI')
-  const [countryCode, setCountryCodeState] = useState('BI');
-  // Global Display Currency ('BIF' | 'USD' | 'RWF' | 'UGX' | 'KES' | 'TZS')
-  const [displayCurrency, setDisplayCurrency] = useState('BIF');
-  // Default language: English ('en') with one-tap toggle to French ('fr')
-  const [language, setLanguage] = useState('en');
+  const [countryCode, setCountryCodeState] = useState(detectInitialCountry);
+  const [displayCurrency, setDisplayCurrencyState] = useState(detectInitialCurrency);
+  const [language, setLanguageState] = useState(detectInitialLanguage);
   const [listings, setListings] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const setLanguage = (nextLang) => {
+    setLanguageState(nextLang);
+    try {
+      localStorage.setItem(STORAGE_KEYS.lang, nextLang);
+    } catch {
+      // Ignore
+    }
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = nextLang;
+    }
+  };
+
+  const setDisplayCurrency = (nextCurr) => {
+    setDisplayCurrencyState(nextCurr);
+    try {
+      localStorage.setItem(STORAGE_KEYS.currency, nextCurr);
+    } catch {
+      // Ignore
+    }
+  };
+
   const setCountryCode = (nextCode) => {
     setCountryCodeState(nextCode);
+    try {
+      localStorage.setItem(STORAGE_KEYS.country, nextCode);
+    } catch {
+      // Ignore
+    }
     const matched = COUNTRIES.find((c) => c.code === nextCode);
     if (matched && matched.currency) {
       setDisplayCurrency(matched.currency);
     }
   };
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language;
+    }
+  }, [language]);
 
   useEffect(() => {
     let mounted = true;
@@ -49,7 +124,6 @@ export function MarketplaceProvider({ children }) {
 
   const t = UI_TEXT[language] || UI_TEXT.en;
 
-  // Filter listings by selected country (or return all when 'ALL' East Africa is chosen)
   const countryFilteredListings =
     countryCode === 'ALL'
       ? listings

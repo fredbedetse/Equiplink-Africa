@@ -113,10 +113,17 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link to="/request" className="hover:text-amber-400 transition">
+                {language === 'fr'
+                  ? 'Demander un Engin (Sourcing Chantier)'
+                  : 'Request Specific Machinery'}
+              </Link>
+            </li>
+            <li>
               <Link to="/safety" className="hover:text-amber-400 transition">
                 {language === 'fr'
-                  ? 'Sécurité & Inspection Engins'
-                  : 'Inspection & Anti-Fraud Guide'}
+                  ? 'Sécurité & Conditions d’Utilisation'
+                  : 'Safety Guide & Terms of Use'}
               </Link>
             </li>
           </ul>
