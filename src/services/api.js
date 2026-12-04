@@ -284,5 +284,10 @@ export async function submitEquipmentListing(payload) {
     throw new Error('Submission webhook returned an error');
   }
 
+  const result = await response.json();
+  if (!result.ok) {
+    throw new Error('Submission webhook did not accept the listing');
+  }
+
   return { ok: true, mode: 'google_sheets' };
 }

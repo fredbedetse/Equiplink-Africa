@@ -47,6 +47,7 @@ export default function EquipmentDetailPage() {
   const {
     listings,
     sellers,
+    loading,
     language,
     displayCurrency,
     setDisplayCurrency,
@@ -57,6 +58,14 @@ export default function EquipmentDetailPage() {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [copied, setCopied] = useState(false);
   const [safetyOpen, setSafetyOpen] = useState(true);
+
+  if (!listing && loading) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-16 text-center" role="status">
+        {language === 'fr' ? 'Chargement de l’annonce…' : 'Loading listing…'}
+      </div>
+    );
+  }
 
   if (!listing) {
     return (
